@@ -2,31 +2,44 @@ const english = document.documentElement.lang === 'en';
 const screens = document.querySelectorAll('.glass img');
 const result = document.querySelector('output');
 
-function selector(group, select) {
-  const buttons = document.querySelectorAll(group + ' button');
+// These are independent examples. Switching the watch never changes the bench press set.
+function selectable(group, render) {
+  const buttons = [...document.querySelectorAll(group + ' button')];
   function update(index) {
     buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
-    select(index, buttons);
+    render(index, buttons);
   }
-  buttons.forEach((button, i) => {
-    button.addEventListener('click', () => update(i));
-    if (button.getAttribute('aria-pressed') === 'true') update(i);
+  buttons.forEach((button, index) => {
+    button.disabled = false;
+    button.addEventListener('click', () => update(index));
+    button.addEventListener('keydown', event => {
+      if (event.altKey || event.metaKey || event.ctrlKey) return;
+      const last = buttons.length - 1;
+      const target = {
+        ArrowLeft: index === 0 ? last : index - 1,
+        ArrowRight: index === last ? 0 : index + 1,
+        Home: 0, End: last
+      }[event.key];
+      if (target === undefined) return;
+      event.preventDefault();
+      buttons[target].focus();
+      update(target);
+    });
   });
+  update(buttons.findIndex(button => button.getAttribute('aria-pressed') === 'true'));
 }
 
-selector('.steps', index => {
-  screens.forEach((screen, i) => screen.hidden = i !== index);
+selectable('.steps', index => {
+  screens.forEach((screen, i) => { screen.hidden = i !== index; });
+  document.querySelector('.phase').textContent = screens[index].alt;
 });
 
-selector('.bars', (index, buttons) => {
+selectable('.bars', (index, buttons) => {
   const speed = buttons[index].dataset.v;
   const delta = (buttons[0].dataset.v - speed).toFixed(2);
-  const label = english
-    ? (index ? `Rep ${index + 1} · ${delta} m/s slower than rep 1` : 'Rep 1 · Starting speed')
-    : (index ? `第 ${index + 1} 次 · 比第一下慢 ${delta} 米/秒` : '第 1 次 · 起始速度');
-  const value = document.createElement('strong');
-  value.textContent = speed;
-  const note = document.createElement('span');
-  note.textContent = label;
-  result.replaceChildren(value, ' m/s', note);
+  result.querySelector('strong').textContent = speed;
+  result.querySelector('.rep').textContent = english ? `Rep ${index + 1}` : `第 ${index + 1} 次`;
+  result.querySelector('.change').textContent = english
+    ? (index ? `${delta} m/s slower than rep 1` : 'Starting speed')
+    : (index ? `比第一下慢 ${delta} 米/秒` : '第一下的腕速');
 });

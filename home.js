@@ -1,5 +1,5 @@
 const english = document.documentElement.lang === 'en';
-const screens = document.querySelectorAll('.glass img');
+const screens = document.querySelectorAll('.demo .glass img');
 const result = document.querySelector('output');
 
 // These are independent examples. Switching the watch never changes the bench press set.
@@ -74,14 +74,25 @@ function enablePlates() {
   const buttons = document.querySelectorAll('[data-add]');
   const total = document.querySelector('.total');
   const plates = document.querySelector('.plates');
+  const snapshots = document.querySelectorAll('.loader-screen img');
+  if ('IntersectionObserver' in window) {
+    const loader = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      loader.disconnect();
+      snapshots.forEach(image => { image.loading = 'eager'; });
+    }, {rootMargin:'400px'});
+    loader.observe(document.querySelector('#plates'));
+  }
   let weight = 60;
   function refresh() {
-    const each = (weight - 20) / 2;
-    const stack = Array(Math.floor(each / 20)).fill('20');
-    if (each % 20) stack.push('10');
+    const stack = window.barDemo.perSide();
     const side = english ? 'Each side' : '每侧';
     total.textContent = weight + ' kg';
-    plates.textContent = each ? side + ' · ' + stack.join(' + ') + ' kg' : (english ? 'Empty bar' : '空杆');
+    for (const image of snapshots) {
+      image.hidden = Number(image.dataset.kg) !== weight;
+      if (!image.hidden) image.loading = 'eager';
+    }
+    plates.textContent = stack.length ? side + ' · ' + stack.join(' + ') + ' kg' : (english ? 'Empty bar' : '空杆');
     buttons.forEach(button => {
       const next = weight + Number(button.dataset.add);
       button.disabled = next < 20 || next > 120;
@@ -97,3 +108,43 @@ function enablePlates() {
 }
 enableAnatomy();
 enablePlates();
+
+// Let visitors inspect the simulator screens without leaving their place on the page.
+const gallery = document.querySelector('.gallery');
+const viewer = document.querySelector('.viewer');
+if (viewer && typeof viewer.showModal === 'function') {
+  const reports = [...gallery.querySelectorAll('img')];
+  let items = reports;
+  const large = viewer.querySelector('img');
+  let current = 0;
+  function preview(index) {
+    current = (index + items.length) % items.length;
+    large.src = items[current].src;
+    large.alt = items[current].alt;
+    viewer.querySelector('strong').textContent = large.alt;
+  }
+  const show = (images, index) => {
+    items = images;
+    viewer.classList.toggle('single', items.length === 1);
+    preview(index);
+    viewer.showModal();
+  };
+  const anatomy = document.querySelector('.anatomy-screen');
+  anatomy.disabled = false;
+  anatomy.onclick = () => show([anatomy.querySelector('img')], 0);
+  reports.forEach((img, index) => {
+    const button = img.closest('button');
+    button.disabled = false;
+    button.addEventListener('click', () => {
+      show(reports, index);
+    });
+  });
+  viewer.querySelector('.previous').onclick = () => preview(current - 1);
+  viewer.querySelector('.next').onclick = () => preview(current + 1);
+  viewer.querySelector('.close').onclick = () => viewer.close();
+  viewer.addEventListener('click', e => { if (e.target === viewer) viewer.close(); });
+  viewer.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') preview(current + 1);
+    if (e.key === 'ArrowLeft') preview(current - 1);
+  });
+}

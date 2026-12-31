@@ -316,3 +316,23 @@ footer .brand svg{width:29px}
 }
 .links{flex-wrap:wrap}
 @media(max-width:420px){.links{column-gap:16px;row-gap:0;font-size:13px}}
+
+#author{background:#151619}
+#author .split{align-items:start;justify-items:start}
+#author h2{margin:16px 0 8px}
+#author p+p{margin-top:16px}
+#author strong{color:var(--ink);user-select:all}
+.accounts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:22px;margin-top:28px}
+.account{display:flex;align-items:center;gap:16px;font-size:15px;color:var(--muted)}
+.account > a{width:96px;flex:none;cursor:zoom-in}
+.account img{display:block;width:100%;height:auto;border-radius:10px}
+.account strong{display:block;margin-top:6px;font-size:17px}
+.account button,#author dialog button{min-height:44px;color:var(--orange)}
+.account button:hover,#author dialog button:hover{text-decoration:underline}
+#copy-status{font-size:15px;margin-top:8px}
+#author dialog{background:var(--bg);color:var(--ink);border:1px solid var(--divider);padding:0 14px 14px;border-radius:16px}
+#author dialog::backdrop{background:#000c}
+#author dialog form{text-align:right}
+#author dialog img{display:block;max-width:81vw;max-height:73vh;border-radius:8px}
+@media(max-width:1020px){nav .author-link{display:none}}
+.account div a{display:inline-flex;align-items:center;min-height:44px;margin-block:-10px;color:var(--ink);text-decoration:underline;text-underline-offset:4px}

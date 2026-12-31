@@ -10,11 +10,11 @@
 <link rel="alternate" hreflang="zh-CN" href="https://getliftecho.com/">
 <link rel="alternate" hreflang="en" href="https://getliftecho.com/index-en.html">
 <meta name="theme-color" content="#101113">
-<link rel="stylesheet" href="home.css?v=8">
-<script src="squat.js?v=10" defer></script>
+<link rel="stylesheet" href="home.css?v=12">
+<script src="squat.js?v=12" defer></script>
 <script src="bar.js?v=8" defer></script>
-<script src="home.js?v=8" defer></script>
-<noscript><style>.tools,#pose,.adjust,.steps,.hint,.load figure,.plates,.orientation{display:none}.caption{margin-top:26px}.bars button{cursor:default}</style></noscript>
+<script src="home.js?v=12" defer></script>
+<noscript><style>img[data-src]{display:none}.tools,#pose,.adjust,.steps,.hint,.load figure,.plates,.orientation{display:none}.caption{margin-top:26px}.bars button{cursor:default}</style></noscript>
 </head>
 <body>
 <header><div class="wrap row">
@@ -37,7 +37,6 @@
 <p>在 iPhone 上看动作、排训练。<br>用 Apple&nbsp;Watch 记录次数和每一下的腕速。</p>
 </div>
 <div class="rig">
-<div class="handset rear"><img src="anatomy.webp" width="1179" height="2556" alt="橘铁深蹲全身解剖界面" fetchpriority=high></div>
 <div class="handset front phone"><img src="phone.webp?v=5" width="1206" height="2622" alt="橘铁「今日」全身力量训练课，深蹲和卧推各四组" fetchpriority=high></div>
 <div class="wrist" aria-hidden="true"><div class="watch ultra">
 <div class="strap top"></div><div class="strap bottom"></div>
@@ -51,7 +50,7 @@
 <h2>转个角度，看清深蹲。</h2></div>
 <div class="anatomy-stage">
 <figure>
-<div class="pose-box"><img class="pose-poster" width="660" height="590" src="squat/cover.webp" alt="橘铁的杠铃深蹲解剖示范"><span class="orientation"></span><canvas id="squat" width="1320" height="1180" tabindex="0" aria-label="杠铃深蹲。左右拖动或按方向键旋转，空格暂停或播放。"></canvas></div>
+<div class="pose-box"><img class="pose-poster" width="660" height="590" fetchpriority="high" src="squat/cover.webp" alt="橘铁的杠铃深蹲解剖示范"><span class="orientation"></span><canvas id="squat" width="1320" height="1180" tabindex="0" aria-label="杠铃深蹲。左右拖动或按方向键旋转，空格暂停或播放。"></canvas></div>
 <div class="gesture hint">左右拖动旋转 · 拖动进度条看细节</div>
 <input type="range" min="0" max="23" value="12" id="pose" disabled aria-label="深蹲动作进度">
 <div class="tools">
@@ -61,7 +60,7 @@
 <button class="reset" aria-label="重置视角" disabled><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></svg></button>
 </div><small class="load-note" hidden>多角度预览加载失败，请刷新重试。</small></figure>
 <div class="anatomy-info">
-<button class="handset anatomy-screen" aria-haspopup="dialog" disabled><img src="anatomy.webp" width="1179" height="2556" alt="橘铁深蹲全身解剖界面" loading=lazy></button>
+<button class="handset anatomy-screen" aria-haspopup="dialog" disabled><img fetchpriority="low" data-src="anatomy.webp" width="1179" height="2556" alt="橘铁深蹲全身解剖界面" loading=lazy><noscript><img fetchpriority="low" src="anatomy.webp" width="1179" height="2556" alt="橘铁深蹲全身解剖界面" loading=lazy></noscript></button>
 <div><h3>深蹲时，哪些肌肉在发力？</h3>
 <p>从侧面看髋、膝、踝如何一起屈伸。转到背面看臀大肌，转回正面看股四头肌。</p>
 <p>在 iPhone 上打开「深蹲 → 全身解剖」，可以查看全身骨架和 35 项肌肉。</p>
@@ -82,7 +81,7 @@
 <div class="total">60 kg</div><button disabled data-add="20" aria-label="加重 20 公斤">+</button></div>
 <div class="plates" aria-live="polite">每侧 · 20 kg</div>
 </figure>
-<div class="handset loader-screen"><img data-kg="60" src="load-60.webp" width="1206" height="2622" alt="杠铃调重至 60 公斤" loading="lazy" ><img data-kg="80" src="load-80.webp" width="1206" height="2622" alt="杠铃调重至 80 公斤" loading="lazy" hidden><img data-kg="100" src="load-100.webp" width="1206" height="2622" alt="杠铃调重至 100 公斤" loading="lazy" hidden><img data-kg="120" src="load-120.webp" width="1206" height="2622" alt="杠铃调重至 120 公斤" loading="lazy" hidden><img data-kg="40" src="load-40.webp" width="1206" height="2622" alt="杠铃调重至 40 公斤" loading="lazy" hidden><img data-kg="20" src="load-20.webp" width="1206" height="2622" alt="杠铃调重至 20 公斤" loading="lazy" hidden></div>
+<div class="handset loader-screen"><img data-kg="60" data-src="load-60.webp" width="1206" height="2622" alt="杠铃调重至 60 公斤" loading="lazy" ><noscript><img data-kg="60" src="load-60.webp" width="1206" height="2622" alt="杠铃调重至 60 公斤" loading="lazy" ></noscript><img data-kg="80" src="load-80.webp" width="1206" height="2622" alt="杠铃调重至 80 公斤" loading="lazy" hidden><img data-kg="100" src="load-100.webp" width="1206" height="2622" alt="杠铃调重至 100 公斤" loading="lazy" hidden><img data-kg="120" src="load-120.webp" width="1206" height="2622" alt="杠铃调重至 120 公斤" loading="lazy" hidden><img data-kg="40" src="load-40.webp" width="1206" height="2622" alt="杠铃调重至 40 公斤" loading="lazy" hidden><img data-kg="20" src="load-20.webp" width="1206" height="2622" alt="杠铃调重至 20 公斤" loading="lazy" hidden></div>
 <small class="load-info">本页用 20 公斤空杆演示，每次调整 20 公斤。手机画面中的调重步长为 2.5 公斤。</small>
 </div></section>
 <section class="speed" id="speed"><div class="wrap watch-detail">
@@ -102,7 +101,7 @@
 <div class="watch ultra">
 <div class="strap top"></div><div class="strap bottom"></div>
 <div class="guard"></div><div class="crown"></div><div class="side"></div><div class="action"></div>
-<div class="case"><div class="glass"><img src="watch-setup.webp?v=5" width="422" height="514" alt="深蹲 · 负重 20 公斤" hidden><img src="watch-sampling.webp?v=5" width="422" height="514" alt="第 4 次 · 腕速 0.48 米/秒" ><img src="watch-result.webp?v=5" width="422" height="514" alt="一组结束，按次回看腕速" hidden></div></div>
+<div class="case"><div class="glass"><img loading="lazy" src="watch-setup.webp?v=5" width="422" height="514" alt="深蹲 · 负重 20 公斤" hidden><img src="watch-sampling.webp?v=5" width="422" height="514" alt="第 4 次 · 腕速 0.48 米/秒" ><img loading="lazy" src="watch-result.webp?v=5" width="422" height="514" alt="一组结束，按次回看腕速" hidden></div></div>
 </div>
 </div>
 <div class="steps" role="group" aria-label="切换手表演示画面"><button disabled aria-pressed="false">准备</button><button disabled aria-pressed="true">训练中</button><button disabled aria-pressed="false">组后回看</button></div>
@@ -111,9 +110,9 @@
 <section id="recap"><div class="wrap">
 <div class="feature-heading"><div class="tag"><span>04</span>训练复盘</div><h2>这段时间，练得怎么样？</h2>
 <p>点开大图，查看训练记录、力量变化和主练肌群。</p></div>
-<div class="gallery"><figure><button disabled class="handset" aria-haspopup="dialog"><img src="report.webp" width="1206" height="2622" alt="整堂记录" loading=lazy></button><figcaption>整堂记录</figcaption></figure>
-<figure><button disabled class="handset" aria-haspopup="dialog"><img src="trend.webp" width="1206" height="2622" alt="力量与速度" loading=lazy></button><figcaption>力量与速度</figcaption></figure>
-<figure><button disabled class="handset" aria-haspopup="dialog"><img src="ability.webp" width="1206" height="2622" alt="肌群与动作" loading=lazy></button><figcaption>肌群与动作</figcaption></figure></div>
+<div class="gallery"><figure><button disabled class="handset" aria-haspopup="dialog"><img data-src="report.webp" width="1206" height="2622" alt="整堂记录" loading=lazy><noscript><img src="report.webp" width="1206" height="2622" alt="整堂记录" loading=lazy></noscript></button><figcaption>整堂记录</figcaption></figure>
+<figure><button disabled class="handset" aria-haspopup="dialog"><img data-src="trend.webp" width="1206" height="2622" alt="力量与速度" loading=lazy><noscript><img src="trend.webp" width="1206" height="2622" alt="力量与速度" loading=lazy></noscript></button><figcaption>力量与速度</figcaption></figure>
+<figure><button disabled class="handset" aria-haspopup="dialog"><img data-src="ability.webp" width="1206" height="2622" alt="肌群与动作" loading=lazy><noscript><img src="ability.webp" width="1206" height="2622" alt="肌群与动作" loading=lazy></noscript></button><figcaption>肌群与动作</figcaption></figure></div>
 <small>手机和手表画面来自橘铁 App 模拟器。课表、整堂记录和趋势图使用不同的示例数据。</small>
 </div></section>
 <section id="beta"><div class="wrap">

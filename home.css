@@ -205,9 +205,8 @@ h1{font-size:clamp(43px,5.05vw,76px);line-height:1.15;letter-spacing:-.055em;mar
 .handset:after{position:absolute;content:"";height:3.7%;width:28%;border-radius:50px;background:radial-gradient(circle at 89% 50%,#1d2741 1%,#101421 5%,#000 8%);top:2.05%;left:36%;box-shadow:0 0 1px #fff2}
 .handset img{width:94.2%;height:97.3%;position:absolute;inset:1.35% 2.9%;border-radius:14.2%/6.55%;object-fit:cover;display:block;outline:1px solid #fff1}
 .rig .handset{position:absolute}
-.front{width:40%;left:10%;top:3%;transform:perspective(1500px) rotateY(7deg) rotate(-6deg);box-shadow:-3px 1px #706d66,-5px 2px 1px #2e2b28,12px 15px 26px #0009,12px 32px 60px #0006}
-.rear{width:35%;left:50%;top:2%;transform:perspective(1500px) rotateY(-10deg) rotate(8deg);box-shadow:3px 0 #77716b,5px 1px 1px #393533,0 27px 50px #0007}
-.wrist{position:absolute;right:4%;bottom:7.6%;font-size:.251cqw;filter:drop-shadow(-5em 3em 6em #0009)}
+.front{width:40%;left:18%;top:3%;transform:perspective(1500px) rotateY(7deg) rotate(-6deg);box-shadow:-3px 1px #706d66,-5px 2px 1px #2e2b28,12px 15px 26px #0009,12px 32px 60px #0006}
+.wrist{position:absolute;right:13%;bottom:13%;font-size:.31cqw;filter:drop-shadow(-5em 3em 6em #0009)}
 .wrist .ultra{transform:rotate(-7deg)}
 .tag{font-size:15px;color:var(--orange);font-weight:600;gap:12px;letter-spacing:.025em}
 .tag span{font:500 14px var(--mono);display:flex;align-items:center;gap:10px}
@@ -300,7 +299,7 @@ h2{font-size:clamp(32px,3.7vw,56px);margin:15px 0 20px;line-height:1.19}
   .actions{margin-top:18px;gap:22px}
   .rig{width:min(99vw,465px);margin-left:-2vw}
   .handset{box-shadow:inset 0 0 0 1px #8888,0 10px 24px #0009}
-  .wrist{font-size:.252cqw;right:6.5%}
+  .wrist{font-size:.31cqw;right:13%}
   .anatomy .wrap{padding:38px var(--pad) 48px!important}
   .feature-heading h2,h2{font-size:clamp(28px,7.2vw,40px);margin:12px 0 15px}
   .anatomy-stage,.watch-detail,.loader{display:flex;flex-direction:column;gap:28px}

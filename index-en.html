@@ -10,11 +10,11 @@
 <link rel="alternate" hreflang="zh-CN" href="https://getliftecho.com/">
 <link rel="alternate" hreflang="en" href="https://getliftecho.com/index-en.html">
 <meta name="theme-color" content="#101113">
-<link rel="stylesheet" href="home.css?v=8">
-<script src="squat.js?v=10" defer></script>
+<link rel="stylesheet" href="home.css?v=12">
+<script src="squat.js?v=12" defer></script>
 <script src="bar.js?v=8" defer></script>
-<script src="home.js?v=8" defer></script>
-<noscript><style>.tools,#pose,.adjust,.steps,.hint,.load figure,.plates,.orientation{display:none}.caption{margin-top:26px}.bars button{cursor:default}</style></noscript>
+<script src="home.js?v=12" defer></script>
+<noscript><style>img[data-src]{display:none}.tools,#pose,.adjust,.steps,.hint,.load figure,.plates,.orientation{display:none}.caption{margin-top:26px}.bars button{cursor:default}</style></noscript>
 </head>
 <body>
 <header><div class="wrap row">
@@ -37,7 +37,6 @@
 <p>Explore movements and plan your session on iPhone. Let Apple Watch count reps and track your wrist speed.</p>
 </div>
 <div class="rig">
-<div class="handset rear"><img src="anatomy.webp" width="1179" height="2556" alt="Squat anatomy in LiftEcho" fetchpriority=high></div>
 <div class="handset front phone"><img src="phone.webp?v=5" width="1206" height="2622" alt="LiftEcho Today with four sets each of squats and bench press" fetchpriority=high></div>
 <div class="wrist" aria-hidden="true"><div class="watch ultra">
 <div class="strap top"></div><div class="strap bottom"></div>
@@ -51,7 +50,7 @@
 <h2>See the squat from every angle.</h2></div>
 <div class="anatomy-stage">
 <figure>
-<div class="pose-box"><img class="pose-poster" width="660" height="590" src="squat/cover.webp" alt="Barbell squat anatomy in LiftEcho"><span class="orientation"></span><canvas id="squat" width="1320" height="1180" tabindex="0" aria-label="Barbell squat. Drag or use the arrow keys to rotate. Press Space to play or pause."></canvas></div>
+<div class="pose-box"><img class="pose-poster" width="660" height="590" fetchpriority="high" src="squat/cover.webp" alt="Barbell squat anatomy in LiftEcho"><span class="orientation"></span><canvas id="squat" width="1320" height="1180" tabindex="0" aria-label="Barbell squat. Drag or use the arrow keys to rotate. Press Space to play or pause."></canvas></div>
 <div class="gesture hint">Drag to rotate · Scrub to inspect</div>
 <input type="range" min="0" max="23" value="12" id="pose" disabled aria-label="Squat progress">
 <div class="tools">
@@ -61,7 +60,7 @@
 <button class="reset" aria-label="Reset view" disabled><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></svg></button>
 </div><small class="load-note" hidden>Refresh to retry the rotating preview.</small></figure>
 <div class="anatomy-info">
-<button class="handset anatomy-screen" aria-haspopup="dialog" disabled><img src="anatomy.webp" width="1179" height="2556" alt="Squat anatomy in LiftEcho" loading=lazy></button>
+<button class="handset anatomy-screen" aria-haspopup="dialog" disabled><img fetchpriority="low" data-src="anatomy.webp" width="1179" height="2556" alt="Squat anatomy in LiftEcho" loading=lazy><noscript><img fetchpriority="low" src="anatomy.webp" width="1179" height="2556" alt="Squat anatomy in LiftEcho" loading=lazy></noscript></button>
 <div><h3>Which muscles are working?</h3>
 <p>Drag to the side to see the hips, knees and ankles move together. Rotate to the back to see the glutes. Deep red highlights the quadriceps and gluteus maximus.</p>
 <p>Open the squat anatomy view on iPhone to explore the full skeleton and 35 muscles.</p>
@@ -82,7 +81,7 @@ LiftEcho simplified, aligned, deformed, mirrored and recolored the anatomy, then
 <div class="total">60 kg</div><button disabled data-add="20" aria-label="Add 20 kg">+</button></div>
 <div class="plates" aria-live="polite">Each side · 20 kg</div>
 </figure>
-<div class="handset loader-screen"><img data-kg="60" src="load-60.webp" width="1206" height="2622" alt="Barbell set to 60 kg" loading="lazy" ><img data-kg="80" src="load-80.webp" width="1206" height="2622" alt="Barbell set to 80 kg" loading="lazy" hidden><img data-kg="100" src="load-100.webp" width="1206" height="2622" alt="Barbell set to 100 kg" loading="lazy" hidden><img data-kg="120" src="load-120.webp" width="1206" height="2622" alt="Barbell set to 120 kg" loading="lazy" hidden><img data-kg="40" src="load-40.webp" width="1206" height="2622" alt="Barbell set to 40 kg" loading="lazy" hidden><img data-kg="20" src="load-20.webp" width="1206" height="2622" alt="Barbell set to 20 kg" loading="lazy" hidden></div>
+<div class="handset loader-screen"><img data-kg="60" data-src="load-60.webp" width="1206" height="2622" alt="Barbell set to 60 kg" loading="lazy" ><noscript><img data-kg="60" src="load-60.webp" width="1206" height="2622" alt="Barbell set to 60 kg" loading="lazy" ></noscript><img data-kg="80" src="load-80.webp" width="1206" height="2622" alt="Barbell set to 80 kg" loading="lazy" hidden><img data-kg="100" src="load-100.webp" width="1206" height="2622" alt="Barbell set to 100 kg" loading="lazy" hidden><img data-kg="120" src="load-120.webp" width="1206" height="2622" alt="Barbell set to 120 kg" loading="lazy" hidden><img data-kg="40" src="load-40.webp" width="1206" height="2622" alt="Barbell set to 40 kg" loading="lazy" hidden><img data-kg="20" src="load-20.webp" width="1206" height="2622" alt="Barbell set to 20 kg" loading="lazy" hidden></div>
 <small class="load-info">This demo uses a 20 kg bar and jumps in 20 kg steps. The app screen shows a 2.5 kg adjustment setting.</small>
 </div></section>
 <section class="speed" id="speed"><div class="wrap watch-detail">
@@ -102,7 +101,7 @@ LiftEcho simplified, aligned, deformed, mirrored and recolored the anatomy, then
 <div class="watch ultra">
 <div class="strap top"></div><div class="strap bottom"></div>
 <div class="guard"></div><div class="crown"></div><div class="side"></div><div class="action"></div>
-<div class="case"><div class="glass"><img src="watch-setup.webp?v=5" width="422" height="514" alt="Squat selected at 20 kg" hidden><img src="watch-sampling.webp?v=5" width="422" height="514" alt="Rep four at 0.48 m/s" ><img src="watch-result.webp?v=5" width="422" height="514" alt="Review wrist speed for each rep" hidden></div></div>
+<div class="case"><div class="glass"><img loading="lazy" src="watch-setup.webp?v=5" width="422" height="514" alt="Squat selected at 20 kg" hidden><img src="watch-sampling.webp?v=5" width="422" height="514" alt="Rep four at 0.48 m/s" ><img loading="lazy" src="watch-result.webp?v=5" width="422" height="514" alt="Review wrist speed for each rep" hidden></div></div>
 </div>
 </div>
 <div class="steps" role="group" aria-label="Explore watch screens"><button disabled aria-pressed="false">Setup</button><button disabled aria-pressed="true">Lift</button><button disabled aria-pressed="false">Review</button></div>
@@ -111,9 +110,9 @@ LiftEcho simplified, aligned, deformed, mirrored and recolored the anatomy, then
 <section id="recap"><div class="wrap">
 <div class="feature-heading"><div class="tag"><span>04</span>Training review</div><h2>One session. The bigger picture.</h2>
 <p>Open a screen to explore a full workout, the muscles trained and changes in strength.</p></div>
-<div class="gallery"><figure><button disabled class="handset" aria-haspopup="dialog"><img src="report.webp" width="1206" height="2622" alt="Workout report" loading=lazy></button><figcaption>Workout report</figcaption></figure>
-<figure><button disabled class="handset" aria-haspopup="dialog"><img src="trend.webp" width="1206" height="2622" alt="Strength and speed" loading=lazy></button><figcaption>Strength and speed</figcaption></figure>
-<figure><button disabled class="handset" aria-haspopup="dialog"><img src="ability.webp" width="1206" height="2622" alt="Muscle groups" loading=lazy></button><figcaption>Muscle groups</figcaption></figure></div>
+<div class="gallery"><figure><button disabled class="handset" aria-haspopup="dialog"><img data-src="report.webp" width="1206" height="2622" alt="Workout report" loading=lazy><noscript><img src="report.webp" width="1206" height="2622" alt="Workout report" loading=lazy></noscript></button><figcaption>Workout report</figcaption></figure>
+<figure><button disabled class="handset" aria-haspopup="dialog"><img data-src="trend.webp" width="1206" height="2622" alt="Strength and speed" loading=lazy><noscript><img src="trend.webp" width="1206" height="2622" alt="Strength and speed" loading=lazy></noscript></button><figcaption>Strength and speed</figcaption></figure>
+<figure><button disabled class="handset" aria-haspopup="dialog"><img data-src="ability.webp" width="1206" height="2622" alt="Muscle groups" loading=lazy><noscript><img src="ability.webp" width="1206" height="2622" alt="Muscle groups" loading=lazy></noscript></button><figcaption>Muscle groups</figcaption></figure></div>
 <small>Simulator screens show the app in Chinese. The workout plan, report and trends use separate sample data.</small>
 </div></section>
 <section id="beta"><div class="wrap">

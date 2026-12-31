@@ -1,4 +1,4 @@
-// Rendered views only: 24 azimuths, each a 4 × 6 atlas of one squat.
+// HD strips contain eight frames. Turn sheets contain all angles of a single pose.
 (() => {
   'use strict';
   const canvas = document.getElementById('squat');
@@ -9,48 +9,62 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const en = document.documentElement.lang === 'en';
   let view = 3, frame = 12, playing = !reduced.matches;
-  let visible = false, hd, active, drag, seeking = false, timer, tick, turn, detail, next;
+  let visible = false, drag, seeking = false, tick, turn, timer, pending = false;
+  const strips = new Map();
   const wrap = i => (i % 24 + 24) % 24;
   const number = i => String(i).padStart(2,'0');
+  const key = i => 'detail-' + number(view) + '-' + Math.floor(i/8);
+  const note = document.querySelector('.load-note');
   function request(path) {
     const image = new Image();
-    image.src = 'squat/' + path + '.webp';
     image.onload = () => { image.ready = true; draw(); };
+    image.onerror = () => {
+      if (path === key(frame)) note.hidden = false;
+      strips.delete(path);
+    };
+    image.src = 'squat/' + path + '.webp';
     return image;
   }
-  // Keep only the current and upcoming eight-frame strips in the player.
-  function sharpen() {
-    const strip = Math.floor(frame/8);
-    const key = n => 'detail-' + number(view) + '-' + n;
-    if (detail?.key !== key(strip)) {
-      detail = next?.key === key(strip) ? next : {key:key(strip), image:request(key(strip))};
-      next = null;
-    }
-    if (playing && visible && !next && detail.image.ready) {
-      next = {key:key((strip+1)%3), image:request(key((strip+1)%3))};
-    }
+  // Only fetch the visible angle. Reuse its three full-resolution strips on subsequent loops.
+  function strip(i) {
+    const path = key(i);
+    if (!strips.has(path)) strips.set(path,request(path));
+    return strips.get(path);
+  }
+  function paint(source,index) {
+    const w = source.naturalWidth/4, h = w*59/66;
+    canvas.dataset.render = [view,frame,w].join("-");
+    ctx.drawImage(source,index%4*w,Math.floor(index/4)*h,w,h,0,0,canvas.width,canvas.height);
+    poster.hidden = true;
   }
   function draw() {
     label.textContent = view * 15 + '°';
     seek.value = frame;
-    let source, index;
-    if (hd?.view === view) {
-      if (!drag && !seeking) sharpen();
-      const sharp = detail?.key === 'detail-' + number(view) + '-' + Math.floor(frame/8) && detail.image.ready;
-      source = sharp ? detail.image : hd.image;
-      index = sharp ? frame%8 : frame;
+    const hd = strips.get(key(frame));
+    if (hd?.ready) {
+      paint(hd,frame%8);
+      note.hidden = true;
+    } else if (view === 3 && frame === 12 && poster.naturalWidth) {
+      ctx.drawImage(poster,0,0,canvas.width,canvas.height);
+      poster.hidden = true;
     } else if (turn?.frame === frame && turn.image.ready) {
-      source = turn.image;
-      index = view;
-    } else return;
-    const w = source.naturalWidth/4, h = w*59/66;
-    ctx.drawImage(source,index%4*w,Math.floor(index/4)*h,w,h,0,0,canvas.width,canvas.height);
-    poster.hidden = true;
+      paint(turn.image,view);
+    }
+    if (pending && hd?.ready) schedule();
   }
   function schedule() {
     clearTimeout(tick);
-    if (!visible || !playing || document.hidden || drag || seeking || hd?.view !== view) return;
-    tick = setTimeout(() => { frame = wrap(frame + 1); draw(); schedule(); }, 3400/24);
+    pending = false;
+    if (!visible || document.hidden || drag || seeking) return;
+    if (!playing && view === 3 && frame === 12) return;
+    if (!strip(frame).ready) { pending = true; return; }
+    if (!playing) return;
+    const following = wrap(frame+1);
+    strip(wrap(frame+8));
+    tick = setTimeout(() => {
+      if (strip(following).ready) { frame = following; draw(); }
+      schedule();
+    }, 3400/24);
   }
   function rotation() {
     if (turn?.frame !== frame) turn = {frame,image:request('turn-' + number(frame))};
@@ -58,27 +72,22 @@
   function loadView() {
     clearTimeout(timer);
     timer = setTimeout(() => {
-      if (hd?.view === view || active?.view === view) return;
-      if (active) active.image.removeAttribute('src');
-      const item = {view, image:new Image()};
-      active = item;
-      item.image.onload = () => {
-        if (active !== item) return;
-        active = null;
-        if (view === item.view) { hd = item; draw(); schedule(); }
-      };
-      item.image.onerror = () => { if (item === active) {
-          active = null;
-          document.querySelector('.load-note').hidden = false;
-        } };
-      item.image.src = 'squat/view-' + String(view).padStart(2,'0') + '.webp';
-    }, 100);
+      for (const [path,img] of strips) {
+        if (path.startsWith('detail-' + number(view) + '-')) continue;
+        strips.delete(path);
+        if (!img.ready) { img.onerror = null; img.removeAttribute('src'); }
+      }
+      schedule();
+    },90);
   }
-  function init() {
+  function show(i) {
+    clearTimeout(tick);
+    pending = false;
     rotation();
-    loadView();
+    view = wrap(i);
+    draw();
+    if (!drag) loadView();
   }
-  function show(i) { rotation(); view = wrap(i); draw(); if (!drag) loadView(); schedule(); }
   function toggle() { playing = !playing; schedule(); return playing; }
   window.squatDemo = {
     toggle, get playing(){return playing;},
@@ -101,18 +110,19 @@
     if (drag?.id === e.pointerId) { drag = null; draw(); loadView(); schedule(); }
   });
   seek.disabled = false;
-  seek.oninput = () => { if (playing) document.querySelector(".play").click(); seeking = true; frame = Number(seek.value); draw(); schedule(); };
+  seek.oninput = () => { if (playing) document.querySelector(".play").click(); seeking = true; frame = Number(seek.value); draw(); schedule();
+    clearTimeout(timer); timer = setTimeout(() => strip(frame),70); };
   seek.onchange = seek.onblur = () => { seeking = false; draw(); schedule(); };
   document.addEventListener('visibilitychange', schedule);
   reduced.addEventListener('change', () => {
     if (reduced.matches && playing) document.querySelector('.play').click();
   });
+  poster.addEventListener('load',draw);
   if ('IntersectionObserver' in window) {
-    const preload = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) { preload.disconnect(); init(); }
-    }, {rootMargin:'360px'});
-    preload.observe(canvas);
-    new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; schedule(); }).observe(canvas);
-  } else { visible = true; init(); }
+    new IntersectionObserver(([entry]) => {
+      visible = entry.intersectionRatio >= .25;
+      schedule();
+    }, {threshold:[0,.25]}).observe(canvas);
+  } else { visible = true; schedule(); }
   draw();
 })();

@@ -317,22 +317,42 @@ footer .brand svg{width:29px}
 .links{flex-wrap:wrap}
 @media(max-width:420px){.links{column-gap:16px;row-gap:0;font-size:13px}}
 
-#author{background:#151619}
-#author .split{align-items:start;justify-items:start}
-#author h2{margin:16px 0 8px}
-#author p+p{margin-top:16px}
-#author strong{color:var(--ink);user-select:all}
-.accounts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:22px;margin-top:28px}
-.account{display:flex;align-items:center;gap:16px;font-size:15px;color:var(--muted)}
-.account > a{width:96px;flex:none;cursor:zoom-in}
-.account img{display:block;width:100%;height:auto;border-radius:10px}
-.account strong{display:block;margin-top:6px;font-size:17px}
-.account button,#author dialog button{min-height:44px;color:var(--orange)}
-.account button:hover,#author dialog button:hover{text-decoration:underline}
-#copy-status{font-size:15px;margin-top:8px}
+#author{background:radial-gradient(ellipse at 12% 0%,#241c18,transparent 60%),var(--bg)}
+#author .split{grid-template-columns:47% 43%;align-items:center;justify-items:stretch}
+.signature{display:flex;gap:18px;align-items:center;margin-bottom:28px}
+.portrait{width:76px;aspect-ratio:1;flex:none;border-radius:50%;background:white url("wechat.png") 18.6% 8.6% / 660% auto no-repeat}
+#author h2{margin:0 0 5px;font-size:clamp(1.75rem,3vw,2.5rem)}
+#author .signature p{font-size:1rem;color:var(--orange);line-height:1.4}
+.trace{margin-left:auto;color:var(--orange);width:33%;max-width:190px}
+#author p+p{margin-top:14px;color:var(--ink)}
+.accounts{position:relative}
+.account{display:flex;align-items:center;gap:12px;padding:22px 0;color:var(--muted);font-size:.9375rem;border-block-start:1px solid #37383b}
+.account+.account{border-block-end:1px solid #37383b}
+.account>svg{width:40px;flex:none}
+.account div{margin-right:auto;line-height:1.45;overflow-wrap:anywhere}
+.account strong{display:block;color:var(--ink);user-select:all;font-size:1.0625rem;line-height:1.55}
+.account div a{display:inline-flex;align-items:center;min-height:44px;margin-block:-10px}
+.account button,.account .qr,#author dialog button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;min-width:44px;color:var(--ink);white-space:nowrap}
+.account .qr{color:var(--orange)}
+.account a:hover,.account button:hover,#author dialog button:hover{text-decoration:underline;text-underline-offset:4px}
+#copy-status{position:absolute;top:100%;padding-top:8px;font-size:.9375rem}
 #author dialog{background:var(--bg);color:var(--ink);border:1px solid var(--divider);padding:0 14px 14px;border-radius:16px}
 #author dialog::backdrop{background:#000c}
 #author dialog form{text-align:right}
 #author dialog img{display:block;max-width:81vw;max-height:73vh;border-radius:8px}
-@media(max-width:1020px){nav .author-link{display:none}}
-.account div a{display:inline-flex;align-items:center;min-height:44px;margin-block:-10px;color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+@media(max-width:1020px){
+  nav .author-link{display:none}
+  #author .split{grid-template-columns:100%;gap:36px;max-width:820px}
+}
+@media(max-width:520px){
+  .signature{gap:14px;margin-bottom:22px}
+  .portrait{width:64px}
+  .account{gap:8px;padding:16px 0}
+  .account>svg{width:34px}
+  .account strong{font-size:1rem}
+  .account .icon{width:17px}
+  .account .qr{gap:4px}
+  .signature:lang(en) .trace{display:none}
+  #author .split{padding-block:56px 76px}
+}
+@media(max-width:360px){.account .icon{display:none}.account{font-size:.875rem}}

@@ -100,14 +100,14 @@ enablePlates();
 
 const qrDialog = document.querySelector('#author dialog');
 for (const account of document.querySelectorAll('.account')) {
-  const link = account.querySelector('a');
+  const link = account.querySelector('.qr');
   if (qrDialog?.showModal) {
     link.addEventListener('click', event => {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
       const poster = qrDialog.querySelector('img');
       poster.src = link.href;
-      poster.alt = link.querySelector('img').alt;
+      poster.alt = link.getAttribute('aria-label');
       qrDialog.showModal();
     });
   }

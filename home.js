@@ -43,3 +43,57 @@ selectable('.bars', (index, buttons) => {
     ? (index ? `${delta} m/s slower than rep 1` : 'Starting speed')
     : (index ? `比第一下慢 ${delta} 米/秒` : '第一下的腕速');
 });
+
+function enableAnatomy() {
+  const demo = window.squatDemo;
+  const canvas = document.querySelector('#squat');
+  const toggle = document.querySelector('.play');
+  if (!demo) return;
+  function label() {
+    toggle.textContent = demo.playing ? (english ? 'Pause' : '暂停') : (english ? 'Play' : '播放');
+  }
+  function play() { demo.toggle(); label(); }
+  document.querySelectorAll('.tools button').forEach(button => button.disabled = false);
+  document.querySelectorAll('[data-turn]').forEach(button => {
+    button.onclick = () => demo.rotate(Number(button.dataset.turn));
+  });
+  document.querySelector('.reset').onclick = () => { demo.reset(); label(); };
+  toggle.onclick = play;
+  canvas.addEventListener('keydown', event => {
+    if (event.altKey || event.metaKey || event.ctrlKey) return;
+    if (!['ArrowLeft', 'ArrowRight', ' '].includes(event.key)) return;
+    event.preventDefault();
+    if (event.key === ' ') { if (!event.repeat) play(); }
+    else demo.rotate(event.key === 'ArrowRight' ? 15 : -15);
+  });
+  label();
+}
+
+function enablePlates() {
+  if (!window.barDemo) return;
+  const buttons = document.querySelectorAll('[data-add]');
+  const total = document.querySelector('.total');
+  const plates = document.querySelector('.plates');
+  let weight = 60;
+  function refresh() {
+    const each = (weight - 20) / 2;
+    const stack = Array(Math.floor(each / 20)).fill('20');
+    if (each % 20) stack.push('10');
+    const side = english ? 'Each side' : '每侧';
+    total.textContent = weight + ' kg';
+    plates.textContent = each ? side + ' · ' + stack.join(' + ') + ' kg' : (english ? 'Empty bar' : '空杆');
+    buttons.forEach(button => {
+      const next = weight + Number(button.dataset.add);
+      button.disabled = next < 20 || next > 120;
+    });
+  }
+  buttons.forEach(button => {
+    button.onclick = () => {
+      weight = window.barDemo.setWeight(weight + Number(button.dataset.add));
+      refresh();
+    };
+  });
+  refresh();
+}
+enableAnatomy();
+enablePlates();

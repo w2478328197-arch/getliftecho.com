@@ -3,27 +3,28 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Explore 3D anatomy, plan your workout on iPhone, and track reps and wrist speed on Apple Watch.">
+<meta name="description" content="LiftEcho pairs 3D anatomy across 235 strength movements, warm-up and plate planning, Apple Watch rep and wrist-speed tracking, paired speed–ROM feedback, offline voice cues, and on-device recovery review.">
 <link rel="icon" href="mark.svg" type="image/svg+xml">
 <meta name="referrer" content="no-referrer">
-<title>LiftEcho · Strength training for Apple Watch</title>
+<title>LiftEcho · Strength training &amp; velocity for Apple Watch</title>
 <link rel="alternate" hreflang="zh-CN" href="https://getliftecho.com/">
 <link rel="alternate" hreflang="en" href="https://getliftecho.com/index-en.html">
 <meta name="theme-color" content="#101113">
-<link rel="stylesheet" href="home.css?v=8">
+<link rel="stylesheet" href="home.css?v=9">
 <script src="squat.js?v=8" defer></script>
 <script src="bar.js?v=8" defer></script>
-<script src="home.js?v=8" defer></script>
-<noscript><style>.tools,#pose,.adjust,.steps,.hint,.load figure,.plates,.orientation{display:none}.caption{margin-top:26px}.bars button{cursor:default}</style></noscript>
+<script src="home.js?v=9" defer></script>
+<noscript><style>.tools,#pose,.adjust,.steps,.scenarios,.hint,.load figure,.plates,.orientation{display:none}.caption{margin-top:26px}.bars button,.rom-bars button{cursor:default}</style></noscript>
 </head>
 <body>
 <header><div class="wrap row">
 <a class="brand" href="index-en.html"><svg viewBox="0 0 36 26" aria-hidden="true" fill="currentColor"><path d="M9 1h7L7 25H0zM19 1h7l-9 24h-7zM29 1h7l-9 24h-7z"/></svg>LiftEcho</a>
 <nav aria-label="Main">
 <a href="#anatomy">Anatomy</a>
-<a href="#plates" class="wide">Plates</a>
-<a href="#speed" class="wide">Wrist speed</a>
-<a class="wide" href="#recap">Review</a>
+<a href="#plates" class="wide wide-md">Planning</a>
+<a href="#speed" class="wide">Watch</a>
+<a href="#capabilities" class="wide">Features</a>
+<a href="#recap" class="wide wide-md">Review</a>
 <a href="support-en.html">Support</a>
 <a class="wide" href="#beta">Beta</a>
 <a class="lang" href="index.html" lang="zh-CN"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M3 12h18m-9-9c-5 5-5 13 0 18 5-5 5-13 0-18"/></svg>简体中文</a>
@@ -32,24 +33,31 @@
 <main>
 <section class="hero"><div class="wrap tour">
 <div class="copy">
-<div class="platform">iPhone <span>+</span> Apple Watch</div>
+<div class="platform">iPhone <span>+</span> Apple Watch <small class="pill">On-device · No account</small></div>
 <h1>Know your lifts.<br><em>Rep by rep.</em></h1>
-<p>Explore movements and plan your session on iPhone. Let Apple Watch count reps and track your wrist speed.</p>
+<p>Explore 235 strength movements in 3D, mark warm-up sets and plate loads on iPhone, track wrist speed, range, and offline voice cues on Apple&nbsp;Watch, and review recovery locally.</p>
 <div class="actions"><a class="cta" href="#anatomy">Explore 3D<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M12 4v16M5 13l7 7 7-7"/></svg></a>
-<a class="secondary" href="#beta">Beta details<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
+<a class="secondary" href="#capabilities">All features<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
+<dl class="metrics" aria-label="LiftEcho capability overview">
+<div><dt>235 + 16</dt><dd>Strength &amp; cardio movements</dd></div>
+<div><dt>84 / 56</dt><dd>Watch rep-count / speed lifts</dd></div>
+<div><dt>100 Hz</dt><dd>Background wrist IMU capture</dd></div>
+<div><dt>Local-first</dt><dd>No cloud sync or ad tracking</dd></div>
+</dl>
 </div>
 <div class="rig">
-<div class="handset rear"><img src="anatomy.webp" width="1179" height="2556" alt="Squat anatomy in LiftEcho" fetchpriority=high></div>
-<div class="handset front phone"><img src="phone.webp?v=5" width="1206" height="2622" alt="LiftEcho Today with four sets each of squats and bench press" fetchpriority=high></div>
+<div class="handset rear"><img src="anatomy.webp" width="1179" height="2556" alt="Squat anatomy in LiftEcho" fetchpriority="high"></div>
+<div class="handset front phone"><img src="phone.webp?v=5" width="1206" height="2622" alt="LiftEcho Today with four sets each of squats and bench press" fetchpriority="high"></div>
 <div class="wrist" aria-hidden="true"><div class="watch ultra">
 <div class="strap top"></div><div class="strap bottom"></div>
 <div class="guard"></div><div class="crown"></div><div class="side"></div><div class="action"></div>
-<div class="case"><div class="glass fixed"><img src="watch-sampling.webp?v=5" width="422" height="514" alt="Rep four at 0.48 m/s" ></div></div></div></div>
+<div class="case"><div class="glass fixed"><img src="watch-sampling.webp?v=5" width="422" height="514" alt="Rep four at 0.48 m/s with live motion trajectory"></div></div></div></div>
 </div>
 </div></section>
+
 <section class="anatomy lab" id="anatomy">
 <div class="wrap">
-<div class="feature-heading"><div class="tag"><span>01</span>3D anatomy</div>
+<div class="feature-heading"><div class="tag"><span>01</span>3D anatomy &amp; exercise library</div>
 <h2>See the squat from every angle.</h2></div>
 <div class="anatomy-stage">
 <figure>
@@ -63,20 +71,22 @@
 <button class="reset" aria-label="Reset view" disabled><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></svg></button>
 </div><small class="load-note" hidden>Refresh to retry the rotating preview.</small></figure>
 <div class="anatomy-info">
-<button class="handset anatomy-screen" aria-haspopup="dialog" disabled><img src="anatomy.webp" width="1179" height="2556" alt="Squat anatomy in LiftEcho" loading=lazy></button>
+<button class="handset anatomy-screen" aria-haspopup="dialog" disabled><img src="anatomy.webp" width="1179" height="2556" alt="Squat anatomy in LiftEcho" loading="lazy" decoding="async"></button>
 <div><h3>Which muscles are working?</h3>
-<p>Drag to the side to see the hips, knees and ankles move together. Rotate to the back to see the glutes. Deep red highlights the quadriceps and gluteus maximus.</p>
-<p>Open the squat anatomy view on iPhone to explore the full skeleton and 35 muscles.</p>
-<small>Colors show muscle roles, not measured activation.</small>
+<p>Drag to the side to see hips, knees, and ankles move together. Rotate to the back for the glutes, or front for the quadriceps. Open the squat anatomy view on iPhone to inspect the full skeleton and 35 muscles.</p>
+<p>The library spans 235 strength and isometric exercises plus 16 cardio and circuit stations—including clean, snatch, and jerk variants—filterable by muscle, equipment, and tracking mode, with offline demos on iPhone and Apple&nbsp;Watch.</p>
+<small>Colors illustrate muscle roles, not measured muscle activation.</small>
 <details class="credits"><summary>Anatomy credits</summary>
 <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html">BodyParts3D</a>, © The Database Center for Life Science licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC Attribution 4.0 International</a>.<br>
 LiftEcho simplified, aligned, deformed, mirrored and recolored the anatomy, then rigged and rendered the movement from 24 angles.</details></div></div>
 </div></div></section>
-<section class="lab load" id="plates"><div class="wrap loader">
+
+<section class="lab load" id="plates"><div class="wrap">
+<div class="loader">
 <div class="loader-text">
-<div class="tag"><span>02</span>Plate loading</div>
+<div class="tag"><span>02</span>Planning &amp; plate loading</div>
 <h2>Ready for 80 kg?</h2>
-<p>Tap plus to go from 60 to 80 kg. Each blue 20 kg plate comes off. A red 25 kg plate and a white 5 kg plate slide on.</p>
+<p>Tap plus to move from 60 to 80 kg: each blue 20 kg plate comes off, and a red 25 kg plus white 5 kg plate slide on. During workouts, LiftEcho minimizes plate swaps from your previous load and displays per-hand and total weight for paired dumbbells.</p>
 </div>
 <figure>
 <canvas id="barbell" width="1100" height="600" aria-label="Symmetric barbell loading animation"></canvas>
@@ -84,55 +94,129 @@ LiftEcho simplified, aligned, deformed, mirrored and recolored the anatomy, then
 <div class="total">60 kg</div><button disabled data-add="20" aria-label="Add 20 kg">+</button></div>
 <div class="plates" aria-live="polite">Each side · 20 kg</div>
 </figure>
-<div class="handset loader-screen"><img data-kg="60" src="load-60.webp" width="1206" height="2622" alt="Barbell set to 60 kg" loading="lazy" ><img data-kg="80" src="load-80.webp" width="1206" height="2622" alt="Barbell set to 80 kg" loading="lazy" hidden><img data-kg="100" src="load-100.webp" width="1206" height="2622" alt="Barbell set to 100 kg" loading="lazy" hidden><img data-kg="120" src="load-120.webp" width="1206" height="2622" alt="Barbell set to 120 kg" loading="lazy" hidden><img data-kg="40" src="load-40.webp" width="1206" height="2622" alt="Barbell set to 40 kg" loading="lazy" hidden><img data-kg="20" src="load-20.webp" width="1206" height="2622" alt="Barbell set to 20 kg" loading="lazy" hidden></div>
-<small class="load-info">This demo uses a 20 kg bar and jumps in 20 kg steps. The app screen shows a 2.5 kg adjustment setting.</small>
+<div class="handset loader-screen"><img data-kg="60" src="load-60.webp" width="1206" height="2622" alt="Barbell set to 60 kg" loading="lazy" decoding="async"><img data-kg="80" src="load-80.webp" width="1206" height="2622" alt="Barbell set to 80 kg" loading="lazy" decoding="async" hidden><img data-kg="100" src="load-100.webp" width="1206" height="2622" alt="Barbell set to 100 kg" loading="lazy" decoding="async" hidden><img data-kg="120" src="load-120.webp" width="1206" height="2622" alt="Barbell set to 120 kg" loading="lazy" decoding="async" hidden><img data-kg="40" src="load-40.webp" width="1206" height="2622" alt="Barbell set to 40 kg" loading="lazy" decoding="async" hidden><img data-kg="20" src="load-20.webp" width="1206" height="2622" alt="Barbell set to 20 kg" loading="lazy" decoding="async" hidden></div>
+<small class="load-info">This demo uses a 20 kg bar in 20 kg steps. Inside LiftEcho, switch between 1.25, 2.5, and 5 kg increments or swipe directly to adjust.</small>
+</div>
+<div class="plan-notes">
+<div><h3>Per-set warm-up tagging</h3><p>Tap any set number to mark it as a warm-up. Warm-up sets stay in your log and timeline, while staying excluded from working volume, 1RM, speed comparisons, and session load.</p></div>
+<div><h3>Flexible structures &amp; templates</h3><p>Build straight sets, supersets, drop sets, circuits, HIIT, and timed cardio. Save favorite sessions as templates, and swap exercises, reorder, or add sets mid-workout.</p></div>
+<div><h3>Native Watch + iPhone focus</h3><p>Track wrist velocity on Apple&nbsp;Watch or mount iPhone on supported bars and machines. Log manually anytime without a watch, or backfill past training dates.</p></div>
+</div>
 </div></section>
+
 <section class="speed" id="speed"><div class="wrap watch-detail">
 <div class="breakdown">
-<div class="tag"><span>03</span>Apple Watch Ultra 3</div>
-<h2>How much did you slow down?</h2>
-<p>Your watch tracks reps and wrist speed. Pick a bar in the bench press example to compare that rep with your first.</p>
+<div class="tag"><span>03</span>Apple Watch Ultra 3 · Speed &amp; range</div>
+<h2>Did you slow down—or cut range short?</h2>
+<p>Apple&nbsp;Watch counts reps and captures concentric wrist speed, range of motion, and live 2D path. Switch between the three scenarios and pick any speed or range bar to inspect how LiftEcho evaluates a set.</p>
 <figure class="chart">
-<figcaption>Bench press · 45 kg × 6 <span>Sample data</span></figcaption>
-<output aria-live="polite" aria-atomic="true"><span class="rep">Rep 6</span> <strong>0.61</strong> m/s <span class="change">0.10 m/s slower than rep 1</span></output>
-<div class="bars"><button disabled aria-pressed="false" data-v="0.71" aria-label="Rep 1, 0.71 m/s" style="--h:88.75%"><span>0.71</span><i></i><b>01</b></button><button disabled aria-pressed="false" data-v="0.69" aria-label="Rep 2, 0.69 m/s" style="--h:86.25%"><span>0.69</span><i></i><b>02</b></button><button disabled aria-pressed="false" data-v="0.67" aria-label="Rep 3, 0.67 m/s" style="--h:83.75%"><span>0.67</span><i></i><b>03</b></button><button disabled aria-pressed="false" data-v="0.65" aria-label="Rep 4, 0.65 m/s" style="--h:81.25%"><span>0.65</span><i></i><b>04</b></button><button disabled aria-pressed="false" data-v="0.63" aria-label="Rep 5, 0.63 m/s" style="--h:78.75%"><span>0.63</span><i></i><b>05</b></button><button disabled aria-pressed="true" data-v="0.61" aria-label="Rep 6, 0.61 m/s" style="--h:76.25%"><span>0.61</span><i></i><b>06</b></button></div>
+<figcaption>Bench press · 45 kg × 6 <span>Paired sample set</span></figcaption>
+<div class="scenarios" role="group" aria-label="Switch set feedback scenario">
+<button type="button" disabled aria-pressed="true" data-scene="held">Steady set</button>
+<button type="button" disabled aria-pressed="false" data-scene="slow">Velocity drop</button>
+<button type="button" disabled aria-pressed="false" data-scene="short">Shortened ROM</button>
+</div>
+<output aria-live="polite" aria-atomic="true"><span class="rep">Rep 6</span> <strong>0.61</strong> <span class="unit">m/s</span> <span class="rom-badge" data-warn="false">46 cm</span> <span class="change">14.1% velocity loss (0.10 m/s slower) · −3 cm vs rep 1</span></output>
+<div class="track-label"><span>Mean concentric speed · m/s</span><span>20% loss line</span></div>
+<div class="bars"><button type="button" disabled aria-pressed="false" data-i="0" aria-label="Rep 1 speed, 0.71 m/s" style="--h:88.75%"><span>0.71</span><i></i></button><button type="button" disabled aria-pressed="false" data-i="1" aria-label="Rep 2 speed, 0.69 m/s" style="--h:86.25%"><span>0.69</span><i></i></button><button type="button" disabled aria-pressed="false" data-i="2" aria-label="Rep 3 speed, 0.67 m/s" style="--h:83.75%"><span>0.67</span><i></i></button><button type="button" disabled aria-pressed="false" data-i="3" aria-label="Rep 4 speed, 0.65 m/s" style="--h:81.25%"><span>0.65</span><i></i></button><button type="button" disabled aria-pressed="false" data-i="4" aria-label="Rep 5 speed, 0.63 m/s" style="--h:78.75%"><span>0.63</span><i></i></button><button type="button" disabled aria-pressed="true" data-i="5" aria-label="Rep 6 speed, 0.61 m/s" style="--h:76.25%"><span>0.61</span><i></i></button></div>
+<div class="track-label"><span>Paired range of motion · cm</span><span>85% ROM line</span></div>
+<div class="rom-bars"><button type="button" disabled aria-pressed="false" data-i="0" aria-label="Rep 1 range, 49 cm" style="--h:87.5%"><span>49</span><i></i><b>01</b></button><button type="button" disabled aria-pressed="false" data-i="1" aria-label="Rep 2 range, 49 cm" style="--h:87.5%"><span>49</span><i></i><b>02</b></button><button type="button" disabled aria-pressed="false" data-i="2" aria-label="Rep 3 range, 48 cm" style="--h:85.71%"><span>48</span><i></i><b>03</b></button><button type="button" disabled aria-pressed="false" data-i="3" aria-label="Rep 4 range, 48 cm" style="--h:85.71%"><span>48</span><i></i><b>04</b></button><button type="button" disabled aria-pressed="false" data-i="4" aria-label="Rep 5 range, 47 cm" style="--h:83.93%"><span>47</span><i></i><b>05</b></button><button type="button" disabled aria-pressed="true" data-i="5" aria-label="Rep 6 range, 46 cm" style="--h:82.14%"><span>46</span><i></i><b>06</b></button></div>
+<div class="verdict" data-tone="ok" aria-live="polite"><i class="dot" aria-hidden="true"></i><div><strong>Speed and range held</strong><span>Last two reps stayed above 80% of baseline speed and 85% of baseline range. Continue as planned.</span></div></div>
 </figure>
-<small>Wrist speed is an estimate and can differ from bar speed. The watch and chart show separate example sets.</small>
+<small>Wrist speed and range are estimated from wrist motion and can differ from bar sensors; feedback thresholds guide training review rather than medical or failure diagnosis. The watch and chart show separate example sets.</small>
 </div><div class="demo">
 <div class="scene">
 <div class="dial" aria-hidden="true"></div>
 <div class="watch ultra">
 <div class="strap top"></div><div class="strap bottom"></div>
 <div class="guard"></div><div class="crown"></div><div class="side"></div><div class="action"></div>
-<div class="case"><div class="glass"><img src="watch-setup.webp?v=5" width="422" height="514" alt="Squat selected at 20 kg" hidden><img src="watch-sampling.webp?v=5" width="422" height="514" alt="Rep four at 0.48 m/s" ><img src="watch-result.webp?v=5" width="422" height="514" alt="Review wrist speed for each rep" hidden></div></div>
+<div class="case"><div class="glass"><img src="watch-setup.webp?v=5" width="422" height="514" alt="Squat selected at 20 kg with Watch demo and voice shortcut" hidden><img src="watch-sampling.webp?v=5" width="422" height="514" alt="Rep four at 0.48 m/s with live trajectory"><img src="watch-result.webp?v=5" width="422" height="514" alt="Review wrist speed and average heart rate for each rep" hidden></div></div>
 </div>
 </div>
-<div class="steps" role="group" aria-label="Explore watch screens"><button disabled aria-pressed="false">Setup</button><button disabled aria-pressed="true">Lift</button><button disabled aria-pressed="false">Review</button></div>
-<div class="caption">Apple Watch Ultra 3 · Demo <span class="phase" aria-live="polite">Rep four at 0.48 m/s</span></div>
+<div class="steps" role="group" aria-label="Explore watch screens"><button type="button" disabled aria-pressed="false">Setup</button><button type="button" disabled aria-pressed="true">Lift</button><button type="button" disabled aria-pressed="false">Review</button></div>
+<div class="caption">Apple Watch Ultra 3 · Demo <span class="phase" aria-live="polite">Rep four at 0.48 m/s with live trajectory</span></div>
 </div></div></section>
-<section id="recap"><div class="wrap">
-<div class="feature-heading"><div class="tag"><span>04</span>Training review</div><h2>One session. The bigger picture.</h2>
-<p>Open a screen to explore a full workout, the muscles trained and changes in strength.</p></div>
-<div class="gallery"><figure><button disabled class="handset" aria-haspopup="dialog"><img src="report.webp" width="1206" height="2622" alt="Workout report" loading=lazy></button><figcaption>Workout report</figcaption></figure>
-<figure><button disabled class="handset" aria-haspopup="dialog"><img src="trend.webp" width="1206" height="2622" alt="Strength and speed" loading=lazy></button><figcaption>Strength and speed</figcaption></figure>
-<figure><button disabled class="handset" aria-haspopup="dialog"><img src="ability.webp" width="1206" height="2622" alt="Muscle groups" loading=lazy></button><figcaption>Muscle groups</figcaption></figure></div>
-<small>Simulator screens show the app in Chinese. The workout plan, report and trends use separate sample data.</small>
+
+<section class="capabilities" id="capabilities"><div class="wrap">
+<div class="feature-heading">
+<div class="tag"><span>04</span>Built for real gym sessions</div>
+<h2>Every detail between first rep and long-term progress.</h2>
+<p>Offline voice cues, continuous background sensing, on-device Apple Health analytics, and strict local privacy.</p>
+</div>
+<div class="cap-grid">
+<article class="cap-card">
+<div class="cap-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M11 5L6 9H2v6h4l5 4V5zM15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg></div>
+<h3>Offline voice cues, adjustable mid-set</h3>
+<p>Strength sets announce rep speed by default, with per-exercise options for mean speed, peak speed, range, reps, or mute—plus optional velocity-loss threshold cues, rest/HIIT countdowns, and cardio heart-rate alerts. Change cues before, during, or between sets without leaving your workout.</p>
+<div class="cap-meta">On-device audio · Independent Phone / Watch output</div>
+</article>
+
+<article class="cap-card">
+<div class="cap-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg></div>
+<h3>Hands-free auto-tracking &amp; learning</h3>
+<p>Start Auto Training once on Apple&nbsp;Watch when improvising exercises. LiftEcho detects movements, reps or hold duration, sets, and rest automatically—and stores up to three confirmed personal samples per exercise locally when you correct or teach a movement.</p>
+<div class="cap-meta">Single-tap session · Editable rep counts</div>
+</article>
+
+<article class="cap-card">
+<div class="cap-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M12 6v6l4 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg></div>
+<h3>Background capture, Double Tap &amp; overtime</h3>
+<p>Runs continuously at 100 Hz through system workout sessions even when your wrist drops or screen locks. Supports watchOS Double&nbsp;Tap for primary controls, Lock Screen and Dynamic Island Live Activities, and +m:ss overtime counting once rest hits zero.</p>
+<div class="cap-meta">100 Hz IMU · Double Tap · Live Activities</div>
+</article>
+
+<article class="cap-card">
+<div class="cap-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></div>
+<h3>On-device RMSSD recovery &amp; cardio load</h3>
+<p>Computes nocturnal RMSSD directly from Apple Health sleep heartbeat intervals, comparing your 7-day rolling mean against a 30-day baseline without substituting SDNN or filling missing nights with zeros. Tracks sRPE training status, Z0–Z5 zones, and weekly TRIMP.</p>
+<div class="cap-meta">Nocturnal RMSSD · sRPE status · Weekly TRIMP</div>
+</article>
+
+<article class="cap-card">
+<div class="cap-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M3 10.5L12 4l9 6.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-9.5ZM9 21v-7h6v7"/></svg></div>
+<h3>3D monthly gym, passport &amp; tickets</h3>
+<p>Your calendar includes a 3D monthly gym that populates equipment from real saved sessions, with lighting and weather driven by recent training status—paired with stamped workout passport entries, milestone badges, and exportable session tickets.</p>
+<div class="cap-meta">Real workout progress · Passport · Badges</div>
+</article>
+
+<article class="cap-card">
+<div class="cap-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M12 3l7 4v5c0 5-3.5 7.5-7 9-3.5-1.5-7-4-7-9V7l7-4Z"/></svg></div>
+<h3>Optional RayNeo AR display &amp; privacy</h3>
+<p>Stream exercise, reps, speed, velocity loss, rest timer, and optional heart rate to RayNeo AI glasses over a local encrypted link. Everything stays on your devices with no account or ad tracking, plus CSV and relative-time reduced IMU exports.</p>
+<div class="cap-meta">Local encrypted AR · No login · Reduced IMU export</div>
+</article>
+</div>
 </div></section>
+
+<section id="recap"><div class="wrap">
+<div class="feature-heading"><div class="tag"><span>05</span>Training review &amp; capacity</div><h2>One session. The bigger picture.</h2>
+<p>Open any screen to inspect session summaries, velocity and 1RM trends, and 3D muscle balance.</p></div>
+<div class="gallery">
+<figure><button type="button" disabled class="handset" aria-haspopup="dialog"><img src="report.webp" width="1206" height="2622" alt="Workout report with duration, session RPE, history comparisons, and monthly gym links" loading="lazy" decoding="async"></button><figcaption>Workout report &amp; gym</figcaption><p class="cap-desc">Review total duration, session RPE, and lift comparisons—with direct links to your monthly gym, gallery, and ticket.</p></figure>
+<figure><button type="button" disabled class="handset" aria-haspopup="dialog"><img src="trend.webp" width="1206" height="2622" alt="Strength and speed trends showing range of motion, mean velocity, velocity loss, and estimated 1RM" loading="lazy" decoding="async"></button><figcaption>Strength &amp; speed trends</figcaption><p class="cap-desc">Track range of motion, concentric velocity, velocity loss, rep-based e1RM, and load–velocity 1RM by exercise and source.</p></figure>
+<figure><button type="button" disabled class="handset" aria-haspopup="dialog"><img src="ability.webp" width="1206" height="2622" alt="Capacity overview showing recovery, training status, weekly cardio points, and 3D muscle map" loading="lazy" decoding="async"></button><figcaption>Capacity &amp; muscle balance</figcaption><p class="cap-desc">Separate cards for recovery, training status, and cardio points, plus front/back 3D muscle views across strength and distribution.</p></figure>
+</div>
+<small>Simulator screens show the app in Chinese. The workout plan, report, trends, and capacity screens use separate sample data.</small>
+</div></section>
+
 <section id="beta"><div class="wrap">
 <div class="tag"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M4 5h16q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V7q0-2 2-2ZM3 6l9 7 9-7"/></svg>TestFlight</div>
 <div class="row"><h2>The LiftEcho private beta</h2><a class="secondary" href="support-en.html">Beta guide<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
 <p>This free beta is by invitation only. No LiftEcho account required.</p>
 <ol><li><h3>Open your invite</h3><p>Install TestFlight on iPhone, then open your LiftEcho invitation email.</p></li>
-<li><h3>Install LiftEcho</h3><p>Follow the invitation. To use Apple Watch, check that LiftEcho is installed on both devices.</p></li>
-<li><h3>Log a set</h3><p>Choose a familiar exercise, save the set and review the weight and reps on iPhone.</p></li></ol>
+<li><h3>Install LiftEcho</h3><p>Follow the invitation. Before training with Apple&nbsp;Watch, confirm the same build is installed on both devices.</p></li>
+<li><h3>Log a set</h3><p>Choose a familiar exercise, save a set on your watch, and review weight, reps, wrist speed, and trajectory on iPhone.</p></li></ol>
+<div class="version-note"><strong>Build progression</strong>Release Candidate (Build 251) ships 223 strength and isometric movements, 16 cardio stations, 3D anatomy, paired Watch sessions, auto-tracking, and on-device recovery review. Warm-up set tagging, paired velocity–ROM feedback, 12 weightlifting variants, and mid-session voice controls are live in the latest Beta (Build 261) and rolling into upcoming TestFlight builds.</div>
 </div></section>
 </main>
+
 <dialog class="viewer" aria-label="App screenshots"><div>
-<button class="close" aria-label="Close">×</button>
+<button type="button" class="close" aria-label="Close">×</button>
 <img alt="">
-<div class="row"><button class="previous" aria-label="Previous">‹</button><strong aria-live="polite"></strong><button class="next" aria-label="Next">›</button></div>
+<div class="row"><button type="button" class="previous" aria-label="Previous">‹</button><strong aria-live="polite"></strong><button type="button" class="next" aria-label="Next">›</button></div>
 </div></dialog>
+
 <footer><div class="wrap row"><a class="brand" href="index-en.html"><svg viewBox="0 0 36 26" aria-hidden="true" fill="currentColor"><path d="M9 1h7L7 25H0zM19 1h7l-9 24h-7zM29 1h7l-9 24h-7z"/></svg>LiftEcho</a>
-<div class="links"><a href="#beta">Beta</a><a href="support-en.html">Support</a><a href="privacy-en.html">Privacy</a><a href="terms.html">Terms (Chinese)</a></div>
+<div class="links"><a href="#capabilities">Features</a><a href="#beta">Beta</a><a href="support-en.html">Support</a><a href="privacy-en.html">Privacy</a><a href="terms.html">Terms (Chinese)</a></div>
 </div></footer>
 </body></html>

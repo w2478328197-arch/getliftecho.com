@@ -9,24 +9,51 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const en = document.documentElement.lang === 'en';
   let view = 3, frame = 12, playing = !reduced.matches;
-  let visible = false, low, hd, active, drag, seeking = false, timer, tick;
+  let visible = false, hd, active, drag, seeking = false, timer, tick, turn, detail, next;
   const wrap = i => (i % 24 + 24) % 24;
+  const number = i => String(i).padStart(2,'0');
+  function request(path) {
+    const image = new Image();
+    image.src = 'squat/' + path + '.webp';
+    image.onload = () => { image.ready = true; draw(); };
+    return image;
+  }
+  // Keep only the current and upcoming eight-frame strips in the player.
+  function sharpen() {
+    const strip = Math.floor(frame/8);
+    const key = n => 'detail-' + number(view) + '-' + n;
+    if (detail?.key !== key(strip)) {
+      detail = next?.key === key(strip) ? next : {key:key(strip), image:request(key(strip))};
+      next = null;
+    }
+    if (playing && visible && !next && detail.image.ready) {
+      next = {key:key((strip+1)%3), image:request(key((strip+1)%3))};
+    }
+  }
   function draw() {
-    const full = hd?.view === view;
-    const source = full ? hd.image : low;
     label.textContent = view * 15 + '°';
     seek.value = frame;
-    if (!source) return;
-    const w = full ? 660 : 132, h = full ? 590 : 118;
-    const x = (full ? 0 : (view % 6) * 4) + frame % 4;
-    const y = (full ? 0 : Math.floor(view / 6) * 6) + Math.floor(frame / 4);
-    ctx.drawImage(source, x*w, y*h, w,h, 0,0,660,590);
+    let source, index;
+    if (hd?.view === view) {
+      if (!drag && !seeking) sharpen();
+      const sharp = detail?.key === 'detail-' + number(view) + '-' + Math.floor(frame/8) && detail.image.ready;
+      source = sharp ? detail.image : hd.image;
+      index = sharp ? frame%8 : frame;
+    } else if (turn?.frame === frame && turn.image.ready) {
+      source = turn.image;
+      index = view;
+    } else return;
+    const w = source.naturalWidth/4, h = w*59/66;
+    ctx.drawImage(source,index%4*w,Math.floor(index/4)*h,w,h,0,0,canvas.width,canvas.height);
     poster.hidden = true;
   }
   function schedule() {
     clearTimeout(tick);
-    if (!visible || !playing || document.hidden || drag || seeking || (!low && hd?.view !== view)) return;
+    if (!visible || !playing || document.hidden || drag || seeking || hd?.view !== view) return;
     tick = setTimeout(() => { frame = wrap(frame + 1); draw(); schedule(); }, 3400/24);
+  }
+  function rotation() {
+    if (turn?.frame !== frame) turn = {frame,image:request('turn-' + number(frame))};
   }
   function loadView() {
     clearTimeout(timer);
@@ -40,18 +67,18 @@
         active = null;
         if (view === item.view) { hd = item; draw(); schedule(); }
       };
-      item.image.onerror = () => { if (item === active) active = null; };
+      item.image.onerror = () => { if (item === active) {
+          active = null;
+          document.querySelector('.load-note').hidden = false;
+        } };
       item.image.src = 'squat/view-' + String(view).padStart(2,'0') + '.webp';
     }, 100);
   }
   function init() {
-    const atlas = new Image();
-    atlas.onload = () => { low = atlas; draw(); schedule(); };
-    atlas.onerror = () => { document.querySelector('.load-note').hidden = false; };
-    atlas.src = 'squat/motion.webp';
+    rotation();
     loadView();
   }
-  function show(i) { view = wrap(i); draw(); loadView(); schedule(); }
+  function show(i) { rotation(); view = wrap(i); draw(); if (!drag) loadView(); schedule(); }
   function toggle() { playing = !playing; schedule(); return playing; }
   window.squatDemo = {
     toggle, get playing(){return playing;},
@@ -60,6 +87,7 @@
   };
   canvas.addEventListener('pointerdown', e => {
     if (!e.isPrimary || e.button !== 0) return;
+    rotation();
     canvas.setPointerCapture(e.pointerId);
     drag = {id:e.pointerId, x:e.clientX, start:view};
     schedule();
@@ -70,11 +98,11 @@
     if (index !== view) show(index);
   });
   canvas.addEventListener('lostpointercapture', e => {
-    if (drag?.id === e.pointerId) { drag = null; schedule(); }
+    if (drag?.id === e.pointerId) { drag = null; draw(); loadView(); schedule(); }
   });
   seek.disabled = false;
   seek.oninput = () => { if (playing) document.querySelector(".play").click(); seeking = true; frame = Number(seek.value); draw(); schedule(); };
-  seek.onchange = seek.onblur = () => { seeking = false; schedule(); };
+  seek.onchange = seek.onblur = () => { seeking = false; draw(); schedule(); };
   document.addEventListener('visibilitychange', schedule);
   reduced.addEventListener('change', () => {
     if (reduced.matches && playing) document.querySelector('.play').click();

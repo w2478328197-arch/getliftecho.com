@@ -1,3 +1,21 @@
+// Keep distant screenshots out of the first viewport's request queue.
+function reveal(img) {
+  if (!img.dataset.src) return;
+  img.src = img.dataset.src;
+  delete img.dataset.src;
+}
+const deferred = document.querySelectorAll('img[data-src]');
+if ('IntersectionObserver' in window) {
+  const near = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      near.unobserve(entry.target);
+      reveal(entry.target);
+    }
+  }, {rootMargin:'160px'});
+  deferred.forEach(img => near.observe(img));
+} else deferred.forEach(reveal);
+
 const english = document.documentElement.lang === 'en';
 const screens = document.querySelectorAll('.demo .glass img');
 const result = document.querySelector('output');
@@ -75,14 +93,6 @@ function enablePlates() {
   const total = document.querySelector('.total');
   const plates = document.querySelector('.plates');
   const snapshots = document.querySelectorAll('.loader-screen img');
-  if ('IntersectionObserver' in window) {
-    const loader = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) return;
-      loader.disconnect();
-      snapshots.forEach(image => { image.loading = 'eager'; });
-    }, {rootMargin:'400px'});
-    loader.observe(document.querySelector('#plates'));
-  }
   let weight = 60;
   function refresh() {
     const stack = window.barDemo.perSide();
@@ -90,7 +100,7 @@ function enablePlates() {
     total.textContent = weight + ' kg';
     for (const image of snapshots) {
       image.hidden = Number(image.dataset.kg) !== weight;
-      if (!image.hidden) image.loading = 'eager';
+      if (!image.hidden && weight !== 60) image.loading = 'eager';
     }
     plates.textContent = stack.length ? side + ' · ' + stack.join(' + ') + ' kg' : (english ? 'Empty bar' : '空杆');
     buttons.forEach(button => {
@@ -119,6 +129,7 @@ if (viewer && typeof viewer.showModal === 'function') {
   let current = 0;
   function preview(index) {
     current = (index + items.length) % items.length;
+    reveal(items[current]);
     large.src = items[current].src;
     large.alt = items[current].alt;
     viewer.querySelector('strong').textContent = large.alt;

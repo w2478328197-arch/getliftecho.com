@@ -75,7 +75,7 @@ function enableAnatomy() {
   const play = () => {
     if (ready && visible && resume) clip.play().catch(() => {});
   };
-  async function download() {
+  async function download(stop) {
     const size = Number(source.dataset.bytes);
     const step = 65536;
     const chunks = [];
@@ -83,11 +83,13 @@ function enableAnatomy() {
     progress.max = size;
     progress.value = 0;
     async function worker() {
-      while (offset < size && !whole) {
+      while (!stop.aborted && offset < size && !whole) {
         const start = offset;
         offset += step;
         const end = Math.min(size, offset)-1;
         const controller = new AbortController();
+        const cancel = () => controller.abort();
+        stop.addEventListener('abort',cancel,{once:true});
         const timeout = setTimeout(() => controller.abort(), 25000);
         try {
           const response = await fetch(source.src, {
@@ -105,16 +107,17 @@ function enableAnatomy() {
           if (part.byteLength !== end-start+1) throw Error('Incomplete range');
           chunks[start/step] = part;
           progress.value += part.byteLength;
-        } finally { clearTimeout(timeout); }
+        } finally { clearTimeout(timeout); stop.removeEventListener('abort',cancel); }
       }
     }
     await Promise.all(Array.from({length:4},worker));
     return new Blob(whole ? [whole] : chunks,{type:'video/mp4'});
   }
   // Same public movie, pinned to the release that introduced it.
-  async function completeMovie() {
+  async function mirror(stop) {
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 5000);
+    stop.addEventListener('abort', () => controller.abort(), {once:true});
+    const timer = setTimeout(() => controller.abort(), 12000);
     try {
       const url = 'https://raw.githubusercontent.com/w2478328197-arch/getliftecho.com/feef59cbdad37b7fc738b6101e8f18f365f95188/' + source.getAttribute('src');
       const response = await fetch(url,{signal:controller.signal,credentials:'omit',referrerPolicy:'no-referrer'});
@@ -124,9 +127,22 @@ function enableAnatomy() {
       const hex = Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,'0')).join('');
       if (hex !== source.dataset.hash) throw Error('Movie version mismatch');
       return new Blob([bytes],{type:'video/mp4'});
-    } catch {
-      return download();
     } finally { clearTimeout(timer); }
+  }
+  async function completeMovie() {
+    // A slow or unreachable mirror must never block the direct path.
+    const controller = new AbortController();
+    const signal = controller.signal;
+    let timer;
+    const direct = new Promise((resolve,reject) => {
+      timer = setTimeout(() => download(signal).then(resolve,reject), 350);
+    });
+    try {
+      return await Promise.any([mirror(signal),direct]);
+    } finally {
+      clearTimeout(timer);
+      controller.abort();
+    }
   }
   async function prepare() {
     if (started) return;

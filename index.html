@@ -51,7 +51,7 @@
 <div class="wrist" aria-hidden="true"><div class="watch ultra">
 <div class="strap top"></div><div class="strap bottom"></div>
 <div class="guard"></div><div class="crown"></div><div class="side"></div><div class="action"></div>
-<div class="case"><div class="glass fixed"><img src="watch-sampling.webp?v=5" width="422" height="514" alt="第 4 次 · 腕速 0.48 米/秒与运动轨迹"></div></div></div></div>
+<div class="case"><div class="glass fixed"><img src="watch-sampling.webp?v=5" width="422" height="514" alt="第 4 次 · 腕速 0.48 m/s · 实时轨迹"></div></div></div></div>
 </div>
 </div></section>
 
@@ -71,7 +71,7 @@
 <button class="reset" aria-label="重置视角" disabled><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></svg></button>
 </div><small class="load-note" hidden>多角度预览加载失败，请刷新重试。</small></figure>
 <div class="anatomy-info">
-<button class="handset anatomy-screen" aria-haspopup="dialog" disabled><img src="anatomy.webp" width="1179" height="2556" alt="橘铁深蹲全身解剖界面" loading="lazy" decoding="async"></button>
+<button type="button" class="handset anatomy-screen" aria-haspopup="dialog" disabled><img src="anatomy.webp" width="1179" height="2556" alt="橘铁深蹲全身解剖界面" loading="lazy" decoding="async"></button>
 <div><h3>深蹲时，哪些肌肉在发力？</h3>
 <p>从侧面看髋、膝、踝如何协同屈伸，转到背面看臀大肌，转回正面看股四头肌。在 iPhone 打开「深蹲 → 全身解剖」，可查看完整骨架与 35 项肌肉分工。</p>
 <p>动作库涵盖 235 项力量与支撑动作及 16 项有氧与循环站（含翻举、抓举、上挺等举重变式），按肌群、器械和记录方式筛选，iPhone 与 Apple&nbsp;Watch 双端均可离线播放示范。</p>
@@ -90,8 +90,8 @@
 </div>
 <figure>
 <canvas id="barbell" width="1100" height="600" aria-label="杠铃两侧对称装片动画"></canvas>
-<div class="adjust"><button disabled data-add="-20" aria-label="减重 20 公斤">−</button>
-<div class="total">60 kg</div><button disabled data-add="20" aria-label="加重 20 公斤">+</button></div>
+<div class="adjust"><button type="button" disabled data-add="-20" aria-label="减重 20 公斤">−</button>
+<div class="total">60 kg</div><button type="button" disabled data-add="20" aria-label="加重 20 公斤">+</button></div>
 <div class="plates" aria-live="polite">每侧 · 20 kg</div>
 </figure>
 <div class="handset loader-screen"><img data-kg="60" src="load-60.webp" width="1206" height="2622" alt="杠铃调重至 60 公斤" loading="lazy" decoding="async"><img data-kg="80" src="load-80.webp" width="1206" height="2622" alt="杠铃调重至 80 公斤" loading="lazy" decoding="async" hidden><img data-kg="100" src="load-100.webp" width="1206" height="2622" alt="杠铃调重至 100 公斤" loading="lazy" decoding="async" hidden><img data-kg="120" src="load-120.webp" width="1206" height="2622" alt="杠铃调重至 120 公斤" loading="lazy" decoding="async" hidden><img data-kg="40" src="load-40.webp" width="1206" height="2622" alt="杠铃调重至 40 公斤" loading="lazy" decoding="async" hidden><img data-kg="20" src="load-20.webp" width="1206" height="2622" alt="杠铃调重至 20 公斤" loading="lazy" decoding="async" hidden></div>
@@ -120,7 +120,7 @@
 <div class="track-label"><span>平均向心腕速 · m/s</span><span>掉速线 20%</span></div>
 <div class="bars"><button type="button" disabled aria-pressed="false" data-i="0" aria-label="第 1 次速度，0.71 米每秒" style="--h:88.75%"><span>0.71</span><i></i></button><button type="button" disabled aria-pressed="false" data-i="1" aria-label="第 2 次速度，0.69 米每秒" style="--h:86.25%"><span>0.69</span><i></i></button><button type="button" disabled aria-pressed="false" data-i="2" aria-label="第 3 次速度，0.67 米每秒" style="--h:83.75%"><span>0.67</span><i></i></button><button type="button" disabled aria-pressed="false" data-i="3" aria-label="第 4 次速度，0.65 米每秒" style="--h:81.25%"><span>0.65</span><i></i></button><button type="button" disabled aria-pressed="false" data-i="4" aria-label="第 5 次速度，0.63 米每秒" style="--h:78.75%"><span>0.63</span><i></i></button><button type="button" disabled aria-pressed="true" data-i="5" aria-label="第 6 次速度，0.61 米每秒" style="--h:76.25%"><span>0.61</span><i></i></button></div>
 <div class="track-label"><span>同次动作幅度 · cm</span><span>缩幅线 85%</span></div>
-<div class="rom-bars"><button type="button" disabled aria-pressed="false" data-i="0" aria-label="第 1 次幅度，49 厘米" style="--h:87.5%"><span>49</span><i></i><b>01</b></button><button type="button" disabled aria-pressed="false" data-i="1" aria-label="第 2 次幅度，49 厘米" style="--h:87.5%"><span>49</span><i></i><b>02</b></button><button type="button" disabled aria-pressed="false" data-i="2" aria-label="第 3 次幅度，48 厘米" style="--h:85.71%"><span>48</span><i></i><b>03</b></button><button type="button" disabled aria-pressed="false" data-i="3" aria-label="第 4 次幅度，48 厘米" style="--h:85.71%"><span>48</span><i></i><b>04</b></button><button type="button" disabled aria-pressed="false" data-i="4" aria-label="第 5 次幅度，47 厘米" style="--h:83.93%"><span>47</span><i></i><b>05</b></button><button type="button" disabled aria-pressed="true" data-i="5" aria-label="第 6 次幅度，46 厘米" style="--h:82.14%"><span>46</span><i></i><b>06</b></button></div>
+<div class="rom-bars"><button type="button" disabled aria-pressed="false" data-i="0" aria-label="第 1 次幅度，49 厘米" style="--h:76.56%"><span>49</span><i></i><b>01</b></button><button type="button" disabled aria-pressed="false" data-i="1" aria-label="第 2 次幅度，49 厘米" style="--h:76.56%"><span>49</span><i></i><b>02</b></button><button type="button" disabled aria-pressed="false" data-i="2" aria-label="第 3 次幅度，48 厘米" style="--h:75%"><span>48</span><i></i><b>03</b></button><button type="button" disabled aria-pressed="false" data-i="3" aria-label="第 4 次幅度，48 厘米" style="--h:75%"><span>48</span><i></i><b>04</b></button><button type="button" disabled aria-pressed="false" data-i="4" aria-label="第 5 次幅度，47 厘米" style="--h:73.44%"><span>47</span><i></i><b>05</b></button><button type="button" disabled aria-pressed="true" data-i="5" aria-label="第 6 次幅度，46 厘米" style="--h:71.88%"><span>46</span><i></i><b>06</b></button></div>
 <div class="verdict" data-tone="ok" aria-live="polite"><i class="dot" aria-hidden="true"></i><div><strong>速度与幅度均保持</strong><span>末两下速度未低于前四下均值 80%，幅度未低于 85%，可按计划继续。</span></div></div>
 </figure>
 <small>腕速与幅度由手表估算，可能与杠铃实测不同；组后反馈阈值用于训练提示，不构成力竭或医疗判断。手表演示和卧推示例是两组独立数据。</small>
@@ -130,11 +130,11 @@
 <div class="watch ultra">
 <div class="strap top"></div><div class="strap bottom"></div>
 <div class="guard"></div><div class="crown"></div><div class="side"></div><div class="action"></div>
-<div class="case"><div class="glass"><img src="watch-setup.webp?v=5" width="422" height="514" alt="深蹲 · 负重 20 公斤，可看表端示范与语音口令" hidden><img src="watch-sampling.webp?v=5" width="422" height="514" alt="第 4 次 · 腕速 0.48 米/秒与实时运动轨迹"><img src="watch-result.webp?v=5" width="422" height="514" alt="一组结束，按次回看腕速与平均心率" hidden></div></div>
+<div class="case"><div class="glass"><img src="watch-setup.webp?v=5" width="422" height="514" alt="深蹲 · 负重 20 kg · 可看表端示范" hidden><img src="watch-sampling.webp?v=5" width="422" height="514" alt="第 4 次 · 腕速 0.48 m/s · 实时轨迹"><img src="watch-result.webp?v=5" width="422" height="514" alt="一组结束 · 按次回看腕速与心率" hidden></div></div>
 </div>
 </div>
 <div class="steps" role="group" aria-label="切换手表演示画面"><button type="button" disabled aria-pressed="false">准备</button><button type="button" disabled aria-pressed="true">训练中</button><button type="button" disabled aria-pressed="false">组后回看</button></div>
-<div class="caption">Apple Watch Ultra 3 · 演示 <span class="phase" aria-live="polite">第 4 次 · 腕速 0.48 米/秒与实时运动轨迹</span></div>
+<div class="caption">Apple Watch Ultra 3 · 演示 <span class="phase" aria-live="polite">第 4 次 · 腕速 0.48 m/s · 实时轨迹</span></div>
 </div></div></section>
 
 <section class="capabilities" id="capabilities"><div class="wrap">

@@ -147,7 +147,7 @@ function enableSetFeedback() {
 
     rButtons.forEach((button, i) => {
       const r = data.r[i];
-      button.style.setProperty('--h', `${((r / 56) * 100).toFixed(2)}%`);
+      button.style.setProperty('--h', `${((r / 64) * 100).toFixed(2)}%`);
       button.querySelector('span').textContent = String(r);
       button.dataset.warn = String(r < refR * 0.85);
       button.setAttribute('aria-label', english
@@ -306,9 +306,11 @@ if (gallery && viewer && typeof viewer.showModal === 'function') {
   let current = 0;
   function preview(index) {
     current = (index + items.length) % items.length;
-    large.src = items[current].src;
-    large.alt = items[current].alt;
-    viewer.querySelector('strong').textContent = large.alt;
+    const item = items[current];
+    large.src = item.src;
+    large.alt = item.alt;
+    const caption = item.closest('figure')?.querySelector('figcaption')?.textContent;
+    viewer.querySelector('strong').textContent = caption || large.alt;
   }
   const show = (images, index) => {
     items = images;

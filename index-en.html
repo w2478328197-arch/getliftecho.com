@@ -51,7 +51,7 @@
 <div class="wrist" aria-hidden="true"><div class="watch ultra">
 <div class="strap top"></div><div class="strap bottom"></div>
 <div class="guard"></div><div class="crown"></div><div class="side"></div><div class="action"></div>
-<div class="case"><div class="glass fixed"><img src="watch-sampling.webp?v=5" width="422" height="514" alt="Rep four at 0.48 m/s with live motion trajectory"></div></div></div></div>
+<div class="case"><div class="glass fixed"><img src="watch-sampling.webp?v=5" width="422" height="514" alt="Rep 4 · 0.48 m/s · Live trajectory"></div></div></div></div>
 </div>
 </div></section>
 
@@ -71,7 +71,7 @@
 <button class="reset" aria-label="Reset view" disabled><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></svg></button>
 </div><small class="load-note" hidden>Refresh to retry the rotating preview.</small></figure>
 <div class="anatomy-info">
-<button class="handset anatomy-screen" aria-haspopup="dialog" disabled><img src="anatomy.webp" width="1179" height="2556" alt="Squat anatomy in LiftEcho" loading="lazy" decoding="async"></button>
+<button type="button" class="handset anatomy-screen" aria-haspopup="dialog" disabled><img src="anatomy.webp" width="1179" height="2556" alt="Squat anatomy in LiftEcho" loading="lazy" decoding="async"></button>
 <div><h3>Which muscles are working?</h3>
 <p>Drag to the side to see hips, knees, and ankles move together. Rotate to the back for the glutes, or front for the quadriceps. Open the squat anatomy view on iPhone to inspect the full skeleton and 35 muscles.</p>
 <p>The library spans 235 strength and isometric exercises plus 16 cardio and circuit stations—including clean, snatch, and jerk variants—filterable by muscle, equipment, and tracking mode, with offline demos on iPhone and Apple&nbsp;Watch.</p>
@@ -90,8 +90,8 @@ LiftEcho simplified, aligned, deformed, mirrored and recolored the anatomy, then
 </div>
 <figure>
 <canvas id="barbell" width="1100" height="600" aria-label="Symmetric barbell loading animation"></canvas>
-<div class="adjust"><button disabled data-add="-20" aria-label="Remove 20 kg">−</button>
-<div class="total">60 kg</div><button disabled data-add="20" aria-label="Add 20 kg">+</button></div>
+<div class="adjust"><button type="button" disabled data-add="-20" aria-label="Remove 20 kg">−</button>
+<div class="total">60 kg</div><button type="button" disabled data-add="20" aria-label="Add 20 kg">+</button></div>
 <div class="plates" aria-live="polite">Each side · 20 kg</div>
 </figure>
 <div class="handset loader-screen"><img data-kg="60" src="load-60.webp" width="1206" height="2622" alt="Barbell set to 60 kg" loading="lazy" decoding="async"><img data-kg="80" src="load-80.webp" width="1206" height="2622" alt="Barbell set to 80 kg" loading="lazy" decoding="async" hidden><img data-kg="100" src="load-100.webp" width="1206" height="2622" alt="Barbell set to 100 kg" loading="lazy" decoding="async" hidden><img data-kg="120" src="load-120.webp" width="1206" height="2622" alt="Barbell set to 120 kg" loading="lazy" decoding="async" hidden><img data-kg="40" src="load-40.webp" width="1206" height="2622" alt="Barbell set to 40 kg" loading="lazy" decoding="async" hidden><img data-kg="20" src="load-20.webp" width="1206" height="2622" alt="Barbell set to 20 kg" loading="lazy" decoding="async" hidden></div>
@@ -112,15 +112,15 @@ LiftEcho simplified, aligned, deformed, mirrored and recolored the anatomy, then
 <figure class="chart">
 <figcaption>Bench press · 45 kg × 6 <span>Paired sample set</span></figcaption>
 <div class="scenarios" role="group" aria-label="Switch set feedback scenario">
-<button type="button" disabled aria-pressed="true" data-scene="held">Steady set</button>
-<button type="button" disabled aria-pressed="false" data-scene="slow">Velocity drop</button>
-<button type="button" disabled aria-pressed="false" data-scene="short">Shortened ROM</button>
+<button type="button" disabled aria-pressed="true" data-scene="held">Steady</button>
+<button type="button" disabled aria-pressed="false" data-scene="slow">Slowdown</button>
+<button type="button" disabled aria-pressed="false" data-scene="short">Short ROM</button>
 </div>
 <output aria-live="polite" aria-atomic="true"><span class="rep">Rep 6</span> <strong>0.61</strong> <span class="unit">m/s</span> <span class="rom-badge" data-warn="false">46 cm</span> <span class="change">14.1% velocity loss (0.10 m/s slower) · −3 cm vs rep 1</span></output>
 <div class="track-label"><span>Mean concentric speed · m/s</span><span>20% loss line</span></div>
 <div class="bars"><button type="button" disabled aria-pressed="false" data-i="0" aria-label="Rep 1 speed, 0.71 m/s" style="--h:88.75%"><span>0.71</span><i></i></button><button type="button" disabled aria-pressed="false" data-i="1" aria-label="Rep 2 speed, 0.69 m/s" style="--h:86.25%"><span>0.69</span><i></i></button><button type="button" disabled aria-pressed="false" data-i="2" aria-label="Rep 3 speed, 0.67 m/s" style="--h:83.75%"><span>0.67</span><i></i></button><button type="button" disabled aria-pressed="false" data-i="3" aria-label="Rep 4 speed, 0.65 m/s" style="--h:81.25%"><span>0.65</span><i></i></button><button type="button" disabled aria-pressed="false" data-i="4" aria-label="Rep 5 speed, 0.63 m/s" style="--h:78.75%"><span>0.63</span><i></i></button><button type="button" disabled aria-pressed="true" data-i="5" aria-label="Rep 6 speed, 0.61 m/s" style="--h:76.25%"><span>0.61</span><i></i></button></div>
 <div class="track-label"><span>Paired range of motion · cm</span><span>85% ROM line</span></div>
-<div class="rom-bars"><button type="button" disabled aria-pressed="false" data-i="0" aria-label="Rep 1 range, 49 cm" style="--h:87.5%"><span>49</span><i></i><b>01</b></button><button type="button" disabled aria-pressed="false" data-i="1" aria-label="Rep 2 range, 49 cm" style="--h:87.5%"><span>49</span><i></i><b>02</b></button><button type="button" disabled aria-pressed="false" data-i="2" aria-label="Rep 3 range, 48 cm" style="--h:85.71%"><span>48</span><i></i><b>03</b></button><button type="button" disabled aria-pressed="false" data-i="3" aria-label="Rep 4 range, 48 cm" style="--h:85.71%"><span>48</span><i></i><b>04</b></button><button type="button" disabled aria-pressed="false" data-i="4" aria-label="Rep 5 range, 47 cm" style="--h:83.93%"><span>47</span><i></i><b>05</b></button><button type="button" disabled aria-pressed="true" data-i="5" aria-label="Rep 6 range, 46 cm" style="--h:82.14%"><span>46</span><i></i><b>06</b></button></div>
+<div class="rom-bars"><button type="button" disabled aria-pressed="false" data-i="0" aria-label="Rep 1 range, 49 cm" style="--h:76.56%"><span>49</span><i></i><b>01</b></button><button type="button" disabled aria-pressed="false" data-i="1" aria-label="Rep 2 range, 49 cm" style="--h:76.56%"><span>49</span><i></i><b>02</b></button><button type="button" disabled aria-pressed="false" data-i="2" aria-label="Rep 3 range, 48 cm" style="--h:75%"><span>48</span><i></i><b>03</b></button><button type="button" disabled aria-pressed="false" data-i="3" aria-label="Rep 4 range, 48 cm" style="--h:75%"><span>48</span><i></i><b>04</b></button><button type="button" disabled aria-pressed="false" data-i="4" aria-label="Rep 5 range, 47 cm" style="--h:73.44%"><span>47</span><i></i><b>05</b></button><button type="button" disabled aria-pressed="true" data-i="5" aria-label="Rep 6 range, 46 cm" style="--h:71.88%"><span>46</span><i></i><b>06</b></button></div>
 <div class="verdict" data-tone="ok" aria-live="polite"><i class="dot" aria-hidden="true"></i><div><strong>Speed and range held</strong><span>Last two reps stayed above 80% of baseline speed and 85% of baseline range. Continue as planned.</span></div></div>
 </figure>
 <small>Wrist speed and range are estimated from wrist motion and can differ from bar sensors; feedback thresholds guide training review rather than medical or failure diagnosis. The watch and chart show separate example sets.</small>
@@ -130,11 +130,11 @@ LiftEcho simplified, aligned, deformed, mirrored and recolored the anatomy, then
 <div class="watch ultra">
 <div class="strap top"></div><div class="strap bottom"></div>
 <div class="guard"></div><div class="crown"></div><div class="side"></div><div class="action"></div>
-<div class="case"><div class="glass"><img src="watch-setup.webp?v=5" width="422" height="514" alt="Squat selected at 20 kg with Watch demo and voice shortcut" hidden><img src="watch-sampling.webp?v=5" width="422" height="514" alt="Rep four at 0.48 m/s with live trajectory"><img src="watch-result.webp?v=5" width="422" height="514" alt="Review wrist speed and average heart rate for each rep" hidden></div></div>
+<div class="case"><div class="glass"><img src="watch-setup.webp?v=5" width="422" height="514" alt="Squat · 20 kg · On-watch demo" hidden><img src="watch-sampling.webp?v=5" width="422" height="514" alt="Rep 4 · 0.48 m/s · Live trajectory"><img src="watch-result.webp?v=5" width="422" height="514" alt="Set complete · Rep speeds &amp; heart rate" hidden></div></div>
 </div>
 </div>
 <div class="steps" role="group" aria-label="Explore watch screens"><button type="button" disabled aria-pressed="false">Setup</button><button type="button" disabled aria-pressed="true">Lift</button><button type="button" disabled aria-pressed="false">Review</button></div>
-<div class="caption">Apple Watch Ultra 3 · Demo <span class="phase" aria-live="polite">Rep four at 0.48 m/s with live trajectory</span></div>
+<div class="caption">Apple Watch Ultra 3 · Demo <span class="phase" aria-live="polite">Rep 4 · 0.48 m/s · Live trajectory</span></div>
 </div></div></section>
 
 <section class="capabilities" id="capabilities"><div class="wrap">

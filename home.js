@@ -63,28 +63,22 @@ selectable('.bars', (index, buttons) => {
 });
 
 function enableAnatomy() {
-  const demo = window.squatDemo;
-  const canvas = document.querySelector('#squat');
-  const toggle = document.querySelector('.play');
-  if (!demo) return;
-  function label() {
-    toggle.textContent = demo.playing ? (english ? 'Pause' : '暂停') : (english ? 'Play' : '播放');
-  }
-  function play() { demo.toggle(); label(); }
-  document.querySelectorAll('.tools button').forEach(button => button.disabled = false);
-  document.querySelectorAll('[data-turn]').forEach(button => {
-    button.onclick = () => demo.rotate(Number(button.dataset.turn));
+  const clip = document.querySelector('#squat');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let resume = !reduced.matches;
+  clip.muted = true;
+  reduced.addEventListener('change', () => {
+    if (reduced.matches) { resume = false; clip.pause(); }
   });
-  document.querySelector('.reset').onclick = () => { demo.reset(); label(); };
-  toggle.onclick = play;
-  canvas.addEventListener('keydown', event => {
-    if (event.altKey || event.metaKey || event.ctrlKey) return;
-    if (!['ArrowLeft', 'ArrowRight', ' '].includes(event.key)) return;
-    event.preventDefault();
-    if (event.key === ' ') { if (!event.repeat) play(); }
-    else demo.rotate(event.key === 'ArrowRight' ? 15 : -15);
-  });
-  label();
+  if (!('IntersectionObserver' in window)) return;
+  new IntersectionObserver(([entry]) => {
+    if (entry.intersectionRatio >= .35) {
+      if (resume) clip.play().catch(() => {});
+    } else if (!entry.isIntersecting) {
+      if (clip.currentTime > 0) resume = !clip.paused;
+      clip.pause();
+    }
+  }, { threshold: [0,.35] }).observe(clip);
 }
 
 function enablePlates() {

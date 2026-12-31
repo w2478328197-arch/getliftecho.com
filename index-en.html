@@ -10,10 +10,9 @@
 <link rel="alternate" hreflang="zh-CN" href="https://getliftecho.com/">
 <link rel="alternate" hreflang="en" href="https://getliftecho.com/index-en.html">
 <meta name="theme-color" content="#101113">
-<link rel="stylesheet" href="home.css?v=12">
-<script src="squat.js?v=16" defer></script>
+<link rel="stylesheet" href="home.css?v=18">
 <script src="bar.js?v=8" defer></script>
-<script src="home.js?v=12" defer></script>
+<script src="home.js?v=18" defer></script>
 <noscript><style>img[data-src]{display:none}.tools,#pose,.adjust,.steps,.hint,.load figure,.plates,.orientation{display:none}.caption{margin-top:26px}.bars button{cursor:default}</style></noscript>
 </head>
 <body>
@@ -47,27 +46,25 @@
 <section class="anatomy lab" id="anatomy">
 <div class="wrap">
 <div class="feature-heading"><div class="tag"><span>01</span>3D anatomy</div>
-<h2>See the squat from every angle.</h2></div>
+<h2>Inside a 60 kg squat.</h2></div>
 <div class="anatomy-stage">
 <figure>
-<div class="pose-box"><img class="pose-poster" width="660" height="590" fetchpriority="high" src="squat/cover.webp" alt="Barbell squat anatomy in LiftEcho"><span class="orientation"></span><canvas id="squat" width="1320" height="1180" tabindex="0" aria-label="Barbell squat. Drag or use the arrow keys to rotate. Press Space to play or pause."></canvas></div>
-<div class="gesture hint">Drag to rotate · Scrub to inspect</div>
-<input type="range" min="0" max="23" value="12" id="pose" disabled aria-label="Squat progress">
-<div class="tools">
-<button data-turn="-30" aria-label="Rotate left 30 degrees" disabled><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M14 5l-7 7 7 7"/></svg></button>
-<button class="play" disabled>Pause</button>
-<button data-turn="30" aria-label="Rotate right 30 degrees" disabled><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M10 5l7 7-7 7"/></svg></button>
-<button class="reset" aria-label="Reset view" disabled><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></svg></button>
-</div><small class="load-note" hidden>Refresh to retry the rotating preview.</small></figure>
+<div class="pose-box">
+<video id="squat" width="1320" height="1180" muted playsinline loop controls preload="none" poster="squat60.webp" aria-label="60 kg back squat with highlighted muscles">
+<source src="squat60-av1.mp4" type='video/mp4; codecs="av01.0.08M.08"'>
+<source src="squat60.mp4" type="video/mp4">
+<a href="squat60.mp4">60 kg back squat with highlighted muscles</a>
+</video></div>
+<figcaption class="gesture">20 kg bar + one 20 kg plate on each side</figcaption></figure>
 <div class="anatomy-info">
 <button class="handset anatomy-screen" aria-haspopup="dialog" disabled><img fetchpriority="low" data-src="anatomy.webp" width="1179" height="2556" alt="Squat anatomy in LiftEcho" loading=lazy><noscript><img fetchpriority="low" src="anatomy.webp" width="1179" height="2556" alt="Squat anatomy in LiftEcho" loading=lazy></noscript></button>
 <div><h3>Which muscles are working?</h3>
-<p>Drag to the side to see the hips, knees and ankles move together. Rotate to the back to see the glutes. Deep red highlights the quadriceps and gluteus maximus.</p>
+<p>Watch the hips, knees and ankles move together during the descent and ascent. Deep red highlights the quadriceps and gluteus maximus.</p>
 <p>Open the squat anatomy view on iPhone to explore the full skeleton and 35 muscles.</p>
 <small>Colors show muscle roles, not measured activation.</small>
 <details class="credits"><summary>Anatomy credits</summary>
 <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html">BodyParts3D</a>, © The Database Center for Life Science licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC Attribution 4.0 International</a>.<br>
-LiftEcho simplified, aligned, deformed, mirrored and recolored the anatomy, then rigged and rendered the movement from 24 angles.</details></div></div>
+LiftEcho simplified, aligned, deformed, mirrored and recolored the anatomy, then rigged and rendered the squat video.</details></div></div>
 </div></div></section>
 <section class="lab load" id="plates"><div class="wrap loader">
 <div class="loader-text">

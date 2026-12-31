@@ -35,7 +35,7 @@
       c.restore();
     }
   }
-  // Cache two high-resolution plate sprites. Animation then only composites them.
+  // Cache the high-resolution plate sprites. Animation then only composites them.
   function plate(kg) {
     if (atlas.has(kg)) return atlas.get(kg);
     const image = document.createElement('canvas');
@@ -43,11 +43,19 @@
     const c = image.getContext('2d');
     c.translate(300, 350);
     c.scale(2, 2);
-    const orange = kg === 20;
-    const depth = orange ? 32 : 22;
-    const edge = ramp(c.createLinearGradient(0,-160,0,160), orange
-      ? ['#ffb577','#ef681c','#af2c07','#7f1e04','#571403','#240900']
-      : ['#c5c9ce','#626770','#373941','#1d1f25','#17171c','#08090b']);
+    const colors = {
+      25:['#ff6a70','#d53141','#921025','#47031b'],
+      20:['#628efb','#254dc0','#102f92','#051239'],
+      15:['#ffdf63','#f2b71f','#b7710d','#703609'],
+      10:['#53d998','#16975c','#056440','#022d23'],
+       5:['#ffffff','#e9ebf0','#969fa9','#525860']
+    }[kg];
+    const ink = kg === 5 || kg === 15 ? '#232427' : '#fff';
+    const diameter = kg === 5 ? .54 : (kg === 10 ? .83 : 1);
+    c.scale(diameter, diameter);
+    const depth = kg >= 20 ? 28 : 21;
+    const [bright, mid, shade, dark] = colors;
+    const edge = ramp(c.createLinearGradient(0,-160,0,160),[bright,mid,shade,dark]);
     c.fillStyle = edge;
     c.beginPath();
     c.ellipse(-depth,0,104,160,0,pi / 2,pi * 1.5);
@@ -58,20 +66,18 @@
     c.lineWidth=2.5;
     c.stroke();
     c.scale(.65,1);
-    const paint = ramp(c.createLinearGradient(-66,-137,75,160), orange
-      ? ['#ffab57','#ff791f','#f3500c','#bd3209','#8a1d04']
-      : ['#717781','#4b5059','#343943','#21232b','#15161b']);
+    const paint = ramp(c.createLinearGradient(-66,-137,75,160),[bright,mid,mid,shade]);
     ring(c,159,paint,'#0007',2);
-    ring(c,155,null,orange?'#ffbc76aa':'#ffffff42',3);
+    ring(c,155,null,'#ffffff60',3);
     ring(c,144,null,'#15080155',3);
     ring(c,141,null,'#ffffff35',2);
     ring(c,87,null,'#0004',5);
     ring(c,83,null,'#ffffff38',2);
-    stamp(c,'LIFTECHO',false,'#fff3de');
-    stamp(c,kg+' KG',true,'#fff3de');
+    stamp(c,'LIFTECHO',false,ink);
+    stamp(c,kg+' KG',true,ink);
     for (const sign of [-1,1]) {
       c.save(); c.translate(sign*116,0); c.rotate(.29);
-      c.fillStyle='#fff1df';
+      c.fillStyle=ink;
       for (const x of [-10,0,10]) c.fillRect(x-3,-13,6,26);
       c.restore();
     }
@@ -113,15 +119,13 @@
     if(end===485) ring(ctx,radius*.58,'#19191b','#ff7529',2);
     ctx.restore();
   }
+  // Mirror the plate sets shown by the six captured powerlifting screens.
   function stack(perSide) {
-    const result=[];
-    while(perSide>=20){result.push(20);perSide-=20;}
-    if(perSide)result.push(10);
-    return result;
+    return {0:[],10:[10],20:[20],30:[25,5],40:[25,15],50:[25,25]}[perSide];
   }
   function offsets(weights) {
     let base=0;
-    return weights.map(kg=>{const offset=base;base+=kg===20?36:25;return offset;});
+    return weights.map(kg=>{const offset=base;base+=kg>=20?32:23;return offset;});
   }
   function draw(discs) {
     ctx.setTransform(canvas.width/1100,0,0,canvas.height/600,0,0);
@@ -190,5 +194,5 @@
     return weight;
   }
   draw([{kg:20,at:0,travel:0,alpha:1}]);
-  window.barDemo={setWeight};
+  window.barDemo={setWeight, perSide: () => [...loaded]};
 })();

@@ -265,3 +265,35 @@ if (viewer && typeof viewer.showModal === 'function') {
     if (e.key === 'ArrowLeft') preview(current - 1);
   });
 }
+
+;(()=>{
+const english = document.documentElement.lang === "en";
+const qrDialog = document.querySelector('#author dialog');
+for (const account of document.querySelectorAll('.account')) {
+  const link = account.querySelector('.qr');
+  if (qrDialog?.showModal) {
+    link.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      const poster = qrDialog.querySelector('img');
+      poster.src = link.href;
+      poster.alt = link.getAttribute('aria-label');
+      qrDialog.showModal();
+    });
+  }
+
+  if (!navigator.clipboard?.writeText) continue;
+  const copy = account.querySelector('button');
+  copy.hidden = false;
+  copy.addEventListener('click', async () => {
+    const name = account.querySelector('strong').textContent;
+    const status = document.getElementById('copy-status');
+    try {
+      await navigator.clipboard.writeText(name);
+      status.textContent = english ? 'Copied ' + name : '已复制「' + name + '」';
+    } catch {
+      status.textContent = english ? 'Select ' + name + ' to copy it manually.' : '请选中「' + name + '」手动复制';
+    }
+  });
+}
+})();

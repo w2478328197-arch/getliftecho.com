@@ -154,8 +154,7 @@ footer .brand svg{width:29px}
 .caption{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;row-gap:6px}
 .lab figure{width:100%;min-width:0}
 .lab canvas{display:block;width:100%;height:auto}
-#squat{touch-action:pan-y;cursor:grab;max-width:590px;margin:auto}
-#squat:active{cursor:grabbing}
+#squat{display:block;width:100%;height:auto;aspect-ratio:1320/1180;background:#101113}
 .tools,.adjust,.key{display:flex;justify-content:center;align-items:center;gap:10px}
 .tools button,.adjust button{border:1px solid #535457;background:#212225;border-radius:11px;min-width:46px;min-height:46px;font-size:20px;display:grid;place-items:center}
 .tools button:active,.adjust button:active{background:var(--orange);color:#151210}
@@ -223,7 +222,7 @@ h2{font-size:clamp(32px,3.7vw,56px);margin:15px 0 20px;line-height:1.19}
 .anatomy-info p{font-size:clamp(15px,1.2vw,18px)}
 .anatomy-info small{margin-top:12px}
 .anatomy figure{max-width:610px;justify-self:center}
-.gesture{text-align:center;font-size:14px;color:var(--muted);margin:12px 0 3px}
+.gesture{display:block;text-align:center;font-size:14px;color:var(--muted);margin:12px 0 3px}
 #pose{max-width:350px}
 .credits{margin-top:7px}
 .credits a{display:inline-flex;align-items:center;min-height:40px}

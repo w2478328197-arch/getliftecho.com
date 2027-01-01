@@ -19,17 +19,47 @@
     if (fill) { c.fillStyle = fill; c.fill(); }
     if (stroke) { c.lineWidth = width; c.strokeStyle = stroke; c.stroke(); }
   }
+  function zestStamp(c, x, y, height, light = false) {
+    const paths = [
+      'M 103 194 C 113 195, 118 204, 117 216 C 115 241, 109 267, 100 288 C 94 300, 79 300, 68 287 C 54 270, 43 260, 40 248 C 37 235, 48 221, 68 208 C 84 197, 95 193, 103 194 Z',
+      'M 180 120 Q 186 113 193 119 L 215 137 Q 222 143 218 151 C 188 204, 174 282, 174 378 C 174 388, 168 394, 156 398 C 142 402, 124 401, 114 394 C 108 390, 107 382, 107 374 C 108 278, 132 186, 180 120 Z',
+      'M 203 230 Q 208 221 216 228 L 227 238 Q 233 243 230 251 C 224 261, 220 271, 219 278 Q 218 284 224 280 C 274 238, 325 196, 369 156 Q 376 150 384 156 L 402 171 Q 409 177 405 186 C 388 214, 374 250, 366 280 Q 365 285 370 280 C 398 250, 428 228, 452 222 Q 460 220 467 225 L 479 235 Q 486 241 482 249 C 472 265, 467 280, 462 294 Q 458 303 449 298 L 441 292 Q 435 287 436 279 C 437 270, 439 263, 433 259 C 419 255, 386 294, 353 340 Q 346 349 337 343 L 315 328 Q 308 323 309 314 C 314 288, 319 266, 324 248 Q 325 243 320 247 C 286 276, 250 306, 221 329 Q 214 334 207 328 L 196 319 Q 190 314 190 305 C 190 278, 195 248, 203 230 Z'
+    ];
+    c.save();
+    c.translate(x, y);
+    c.scale(height / 284, height / 284);
+    c.translate(-260, -258);
+    const orange = c.createLinearGradient(53, 198, 103, 293);
+    orange.addColorStop(0, light ? '#FF912E' : '#FFA03D');
+    orange.addColorStop(0.52, light ? '#FF6814' : '#FF701A');
+    orange.addColorStop(1, light ? '#EA4E07' : '#F05208');
+    c.fillStyle = orange;
+    c.fill(new Path2D(paths[0]));
+    for (let part = 1; part < paths.length; part++) {
+      if (light) {
+        const iron = part === 1
+          ? c.createLinearGradient(118, 116, 206, 400)
+          : c.createLinearGradient(219, 153, 448, 344);
+        iron.addColorStop(0, '#22252B');
+        iron.addColorStop(0.55, '#14161A');
+        iron.addColorStop(1, '#0B0C0F');
+        c.fillStyle = iron;
+      } else {
+        c.fillStyle = '#FFFFFF';
+      }
+      c.fill(new Path2D(paths[part]));
+    }
+    c.restore();
+  }
   function stamp(c, label, bottom, ink) {
-    const gap = bottom ? .185 : .177;
+    const gap = bottom ? .11 : .177;
     c.textAlign = 'center';
     c.textBaseline = 'middle';
-    c.font = '900 26px Arial,sans-serif';
+    c.font = bottom ? '700 16px Arial,sans-serif' : '900 26px Arial,sans-serif';
     for (let i = 0; i < label.length; i++) {
       c.save();
       c.rotate((i - (label.length - 1) / 2) * gap * (bottom ? -1 : 1));
       c.translate(0, bottom ? 116 : -116);
-      c.fillStyle = '#210d0877';
-      c.fillText(label[i], 0, 1.8);
       c.fillStyle = ink;
       c.fillText(label[i], 0, 0);
       c.restore();
@@ -73,13 +103,16 @@
     ring(c,141,null,'#ffffff35',2);
     ring(c,87,null,'#0004',5);
     ring(c,83,null,'#ffffff38',2);
-    stamp(c,'LIFTECHO',false,ink);
-    stamp(c,kg+' KG',true,ink);
-    for (const sign of [-1,1]) {
-      c.save(); c.translate(sign*116,0); c.rotate(.29);
-      c.fillStyle=ink;
-      for (const x of [-10,0,10]) c.fillRect(x-3,-13,6,26);
-      c.restore();
+    zestStamp(c, 0, -114, 46, kg === 5 || kg === 15);
+    stamp(c, 'C O M P E T I T I O N', true, ink);
+    c.textAlign = 'center';
+    c.textBaseline = 'middle';
+    c.fillStyle = ink;
+    for (const sign of [-1, 1]) {
+      c.font = '900 32px Helvetica Neue,Arial,sans-serif';
+      c.fillText(String(kg), sign * 116, -6);
+      c.font = '800 14px Arial,sans-serif';
+      c.fillText('KG', sign * 116, 16);
     }
     const metal = c.createConicGradient?.(.2,0,0);
     ring(c,73,'#131419','#05060a80',3);

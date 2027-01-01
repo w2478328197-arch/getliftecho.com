@@ -71,40 +71,46 @@ function enableSetFeedback() {
     held: {
       v: [0.71, 0.69, 0.67, 0.65, 0.63, 0.61],
       r: [49, 49, 48, 48, 47, 46],
+      warnV: [],
+      warnR: [],
       tone: 'ok',
       zh: {
         title: '速度与幅度均保持',
-        detail: '末两下速度未低于前四下均值 80%，幅度未低于 85%，可按计划继续。'
+        detail: '整组速度与幅度都保持在稳定区间，可按计划继续。'
       },
       en: {
         title: 'Speed and range held',
-        detail: 'Last two reps stayed above 80% of baseline speed and 85% of baseline range. Continue as planned.'
+        detail: 'Both speed and range stayed steady across the set. Continue as planned.'
       }
     },
     slow: {
       v: [0.71, 0.69, 0.66, 0.62, 0.53, 0.50],
       r: [49, 49, 48, 48, 47, 46],
+      warnV: [4, 5],
+      warnR: [],
       tone: 'slow',
       zh: {
-        title: '末两下速度放慢',
-        detail: '第 5、6 次均速低于前四下均值 80% 且掉速超过 20%，幅度保持稳定。保持出力并按计划休息。'
+        title: '末段速度明显放慢',
+        detail: '后段动作幅度保持稳定，但速度出现明显下降。保持出力并按计划休息。'
       },
       en: {
-        title: 'Velocity dropped on the last two reps',
-        detail: 'Reps 5–6 fell below 80% of baseline speed (>20% loss) while range held steady. Keep intent high and take full rest.'
+        title: 'Velocity slowed near the end',
+        detail: 'Range stayed steady while speed dropped noticeably on the final reps. Keep intent high and take full rest.'
       }
     },
     short: {
       v: [0.71, 0.70, 0.69, 0.68, 0.67, 0.66],
       r: [49, 49, 48, 48, 40, 38],
+      warnV: [],
+      warnR: [4, 5],
       tone: 'short',
       zh: {
-        title: '末两下动作幅度缩短',
-        detail: '速度看似保持，但第 5、6 次幅度低于前四下均值 85%。先核对起点和终点，不因速度好就加重。'
+        title: '末段动作幅度缩短',
+        detail: '速度看似维持，但后段动作幅度明显变短。先核对动作起止点，不因速度好就加重。'
       },
       en: {
-        title: 'Range shortened on the last two reps',
-        detail: 'Speed stayed high, but reps 5–6 fell below 85% of baseline range. Check depth before adding load.'
+        title: 'Range shortened near the end',
+        detail: 'Speed stayed high, but range shortened noticeably on the final reps. Check depth before adding load.'
       }
     }
   };
@@ -114,13 +120,11 @@ function enableSetFeedback() {
 
   function renderReadout() {
     const data = scenarios[sceneKey];
-    const maxV = Math.max(...data.v);
-    const refR = (data.r[0] + data.r[1] + data.r[2] + data.r[3]) / 4;
+    const firstV = data.v[0];
     const speed = data.v[activeRep];
     const rom = data.r[activeRep];
-    const romWarn = rom < refR * 0.85;
-    const delta = (maxV - speed).toFixed(2);
-    const loss = ((1 - speed / maxV) * 100).toFixed(1);
+    const romWarn = data.warnR.includes(activeRep);
+    const delta = Math.abs(firstV - speed).toFixed(2);
     const rDiff = rom - data.r[0];
 
     vButtons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === activeRep)));
@@ -135,16 +139,16 @@ function enableSetFeedback() {
     }
 
     const change = result.querySelector('.change');
-    if (activeRep === 0 && speed === maxV) {
+    if (activeRep === 0) {
       change.textContent = english
-        ? `Fastest baseline · ${rom} cm range`
-        : `最快基准 · 幅度 ${rom} 厘米`;
+        ? `Rep 1 baseline · ${rom} cm range`
+        : `首下基准 · 幅度 ${rom} 厘米`;
     } else if (english) {
       const rText = rDiff === 0 ? 'same range' : `${rDiff > 0 ? '+' : '−'}${Math.abs(rDiff)} cm vs rep 1`;
-      change.textContent = `${loss}% velocity loss (${delta} m/s slower) · ${rText}`;
+      change.textContent = `${delta} m/s slower than rep 1 · ${rText}`;
     } else {
       const rText = rDiff === 0 ? '幅度与首下持平' : `幅度较首下 ${rDiff > 0 ? '+' : '−'}${Math.abs(rDiff)} cm`;
-      change.textContent = `掉速 ${loss}%（比最快慢 ${delta} 米/秒）· ${rText}`;
+      change.textContent = `比首下慢 ${delta} 米/秒 · ${rText}`;
     }
   }
 
@@ -152,15 +156,12 @@ function enableSetFeedback() {
     if (!scenarios[key]) return;
     sceneKey = key;
     const data = scenarios[key];
-    const maxV = Math.max(...data.v);
-    const refR = (data.r[0] + data.r[1] + data.r[2] + data.r[3]) / 4;
 
     vButtons.forEach((button, i) => {
       const v = data.v[i];
-      const lossPct = (1 - v / maxV) * 100;
       button.style.setProperty('--h', `${((v / 0.80) * 100).toFixed(2)}%`);
       button.querySelector('span').textContent = v.toFixed(2);
-      button.dataset.warn = String(lossPct >= 20);
+      button.dataset.warn = String(data.warnV.includes(i));
       button.setAttribute('aria-label', english
         ? `Rep ${i + 1} speed, ${v.toFixed(2)} m/s`
         : `第 ${i + 1} 次速度，${v.toFixed(2)} 米每秒`);
@@ -170,7 +171,7 @@ function enableSetFeedback() {
       const r = data.r[i];
       button.style.setProperty('--h', `${((r / 64) * 100).toFixed(2)}%`);
       button.querySelector('span').textContent = String(r);
-      button.dataset.warn = String(r < refR * 0.85);
+      button.dataset.warn = String(data.warnR.includes(i));
       button.setAttribute('aria-label', english
         ? `Rep ${i + 1} range, ${r} cm`
         : `第 ${i + 1} 次幅度，${r} 厘米`);

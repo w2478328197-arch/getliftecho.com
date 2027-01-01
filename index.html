@@ -39,7 +39,7 @@
 <dl class="metrics" aria-label="橘铁核心能力概览">
 <div><dt>235 + 16</dt><dd>力量支撑与有氧循环动作</dd></div>
 <div><dt>84 / 56</dt><dd>手表自动计次 / 测速动作</dd></div>
-<div><dt>100 Hz</dt><dd>熄屏放腕后台持续采集</dd></div>
+<div><dt>后台采集</dt><dd>熄屏放腕也能持续记录</dd></div>
 <div><dt>零云端</dt><dd>记录与健康分析全留本机</dd></div>
 </dl>
 </div>
@@ -64,12 +64,12 @@
 <button type="button" disabled aria-pressed="false" data-scene="slow">末段掉速</button>
 <button type="button" disabled aria-pressed="false" data-scene="short">末段缩幅</button>
 </div>
-<output aria-live="polite" aria-atomic="true"><span class="rep">第 6 次</span> <strong>0.61</strong> <span class="unit">m/s</span> <span class="rom-badge" data-warn="false">46 cm</span> <span class="change">掉速 14.1%（比最快慢 0.10 米/秒）· 幅度较首下 −3 cm</span></output>
-<div class="track-label"><span>平均向心腕速 · m/s</span><span>掉速线 20%</span></div>
+<output aria-live="polite" aria-atomic="true"><span class="rep">第 6 次</span> <strong>0.61</strong> <span class="unit">m/s</span> <span class="rom-badge" data-warn="false">46 cm</span> <span class="change">比首下慢 0.10 米/秒 · 幅度较首下 −3 cm</span></output>
+<div class="track-label"><span>平均向心腕速 · m/s</span><span>参考基准</span></div>
 <div class="bars"><button type="button" disabled aria-pressed="false" data-i="0" aria-label="第 1 次速度，0.71 米每秒" style="--h:88.75%"><span>0.71</span><i></i></button><button type="button" disabled aria-pressed="false" data-i="1" aria-label="第 2 次速度，0.69 米每秒" style="--h:86.25%"><span>0.69</span><i></i></button><button type="button" disabled aria-pressed="false" data-i="2" aria-label="第 3 次速度，0.67 米每秒" style="--h:83.75%"><span>0.67</span><i></i></button><button type="button" disabled aria-pressed="false" data-i="3" aria-label="第 4 次速度，0.65 米每秒" style="--h:81.25%"><span>0.65</span><i></i></button><button type="button" disabled aria-pressed="false" data-i="4" aria-label="第 5 次速度，0.63 米每秒" style="--h:78.75%"><span>0.63</span><i></i></button><button type="button" disabled aria-pressed="true" data-i="5" aria-label="第 6 次速度，0.61 米每秒" style="--h:76.25%"><span>0.61</span><i></i></button></div>
-<div class="track-label"><span>同次动作幅度 · cm</span><span>缩幅线 85%</span></div>
+<div class="track-label"><span>同次动作幅度 · cm</span><span>同次对比</span></div>
 <div class="rom-bars"><button type="button" disabled aria-pressed="false" data-i="0" aria-label="第 1 次幅度，49 厘米" style="--h:76.56%"><span>49</span><i></i><b>01</b></button><button type="button" disabled aria-pressed="false" data-i="1" aria-label="第 2 次幅度，49 厘米" style="--h:76.56%"><span>49</span><i></i><b>02</b></button><button type="button" disabled aria-pressed="false" data-i="2" aria-label="第 3 次幅度，48 厘米" style="--h:75%"><span>48</span><i></i><b>03</b></button><button type="button" disabled aria-pressed="false" data-i="3" aria-label="第 4 次幅度，48 厘米" style="--h:75%"><span>48</span><i></i><b>04</b></button><button type="button" disabled aria-pressed="false" data-i="4" aria-label="第 5 次幅度，47 厘米" style="--h:73.44%"><span>47</span><i></i><b>05</b></button><button type="button" disabled aria-pressed="true" data-i="5" aria-label="第 6 次幅度，46 厘米" style="--h:71.88%"><span>46</span><i></i><b>06</b></button></div>
-<div class="verdict" data-tone="ok" aria-live="polite"><i class="dot" aria-hidden="true"></i><div><strong>速度与幅度均保持</strong><span>末两下速度未低于前四下均值 80%，幅度未低于 85%，可按计划继续。</span></div></div>
+<div class="verdict" data-tone="ok" aria-live="polite"><i class="dot" aria-hidden="true"></i><div><strong>速度与幅度均保持</strong><span>整组速度与幅度都保持在稳定区间，可按计划继续。</span></div></div>
 </figure>
 <small>腕速与幅度由手表估算，可能与杠铃实测不同；组后反馈阈值用于训练提示，不构成力竭或医疗判断。右侧深蹲手表演示与左侧卧推图表为两组独立数据。</small>
 </div><div class="demo">
@@ -149,15 +149,15 @@
 <article class="cap-card">
 <div class="cap-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M12 6v6l4 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg></div>
 <h3>后台持续采集、双指互点与超时计时</h3>
-<p>通过系统体能训练会话在后台 100 Hz 持续采集，放腕、熄屏不断组。支持 watchOS 双指互点两下（Double&nbsp;Tap）开停组、锁屏与灵动岛实时活动；组间休息归零后继续以 +m:ss 正计时，清楚知道多休了多久。</p>
-<div class="cap-meta">100 Hz 连续采集 · Double Tap · 灵动岛</div>
+<p>通过系统体能训练会话在后台持续采集，放腕、熄屏不断组。支持 watchOS 双指互点两下（Double&nbsp;Tap）开停组、锁屏与灵动岛实时活动；组间休息归零后继续以 +m:ss 正计时，清楚知道多休了多久。</p>
+<div class="cap-meta">熄屏后台采集 · Double Tap · 灵动岛</div>
 </article>
 
 <article class="cap-card">
 <div class="cap-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></div>
 <h3>Apple 健康本机恢复与心肺负荷</h3>
-<p>从 Apple 健康主睡眠心搏间期在本机计算夜间 RMSSD，近 7 天对照前 30 天个人基线评估恢复状态，缺测留空不补零、不用 SDNN 顶替。同步追踪整堂用力评分（sRPE）训练状态、Z0–Z5 心率区间与每周 TRIMP 心肺积分。</p>
-<div class="cap-meta">夜间 RMSSD · sRPE 训练状态 · TRIMP</div>
+<p>从 Apple 健康主睡眠心搏数据在本机对照个人基线评估近期恢复状态，缺测留空不补零、不用 SDNN 顶替。同步追踪训练状态、心率区间与每周心肺负荷。</p>
+<div class="cap-meta">夜间 RMSSD · 训练状态 · 每周心肺负荷</div>
 </article>
 
 <article class="cap-card">
@@ -170,7 +170,7 @@
 <article class="cap-card">
 <div class="cap-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg></div>
 <h3>高级 Beta：自动训练与雷鸟 AR 眼镜</h3>
-<p>在「我的 → Beta 高级功能」主动开启后，可体验手表整堂自动识别动作与计次（每项保留最多 3 条个人特征样本），以及通过本机加密直连将动作、速度、掉速、倒计时与可选心率投射到雷鸟 AI 眼镜。</p>
+<p>在「我的 → Beta 高级功能」主动开启后，可体验手表整堂自动识别动作与计次（并在本机学习个人动作习惯），以及通过本机加密直连将实时训练信息投射到雷鸟 AI 眼镜。</p>
 <div class="cap-meta">Beta 高级功能 · 主动开启 · 加密直连</div>
 </article>
 
@@ -276,17 +276,47 @@
     if (fill) { c.fillStyle = fill; c.fill(); }
     if (stroke) { c.lineWidth = width; c.strokeStyle = stroke; c.stroke(); }
   }
+  function zestStamp(c, x, y, height, light = false) {
+    const paths = [
+      'M 103 194 C 113 195, 118 204, 117 216 C 115 241, 109 267, 100 288 C 94 300, 79 300, 68 287 C 54 270, 43 260, 40 248 C 37 235, 48 221, 68 208 C 84 197, 95 193, 103 194 Z',
+      'M 180 120 Q 186 113 193 119 L 215 137 Q 222 143 218 151 C 188 204, 174 282, 174 378 C 174 388, 168 394, 156 398 C 142 402, 124 401, 114 394 C 108 390, 107 382, 107 374 C 108 278, 132 186, 180 120 Z',
+      'M 203 230 Q 208 221 216 228 L 227 238 Q 233 243 230 251 C 224 261, 220 271, 219 278 Q 218 284 224 280 C 274 238, 325 196, 369 156 Q 376 150 384 156 L 402 171 Q 409 177 405 186 C 388 214, 374 250, 366 280 Q 365 285 370 280 C 398 250, 428 228, 452 222 Q 460 220 467 225 L 479 235 Q 486 241 482 249 C 472 265, 467 280, 462 294 Q 458 303 449 298 L 441 292 Q 435 287 436 279 C 437 270, 439 263, 433 259 C 419 255, 386 294, 353 340 Q 346 349 337 343 L 315 328 Q 308 323 309 314 C 314 288, 319 266, 324 248 Q 325 243 320 247 C 286 276, 250 306, 221 329 Q 214 334 207 328 L 196 319 Q 190 314 190 305 C 190 278, 195 248, 203 230 Z'
+    ];
+    c.save();
+    c.translate(x, y);
+    c.scale(height / 284, height / 284);
+    c.translate(-260, -258);
+    const orange = c.createLinearGradient(53, 198, 103, 293);
+    orange.addColorStop(0, light ? '#FF912E' : '#FFA03D');
+    orange.addColorStop(0.52, light ? '#FF6814' : '#FF701A');
+    orange.addColorStop(1, light ? '#EA4E07' : '#F05208');
+    c.fillStyle = orange;
+    c.fill(new Path2D(paths[0]));
+    for (let part = 1; part < paths.length; part++) {
+      if (light) {
+        const iron = part === 1
+          ? c.createLinearGradient(118, 116, 206, 400)
+          : c.createLinearGradient(219, 153, 448, 344);
+        iron.addColorStop(0, '#22252B');
+        iron.addColorStop(0.55, '#14161A');
+        iron.addColorStop(1, '#0B0C0F');
+        c.fillStyle = iron;
+      } else {
+        c.fillStyle = '#FFFFFF';
+      }
+      c.fill(new Path2D(paths[part]));
+    }
+    c.restore();
+  }
   function stamp(c, label, bottom, ink) {
-    const gap = bottom ? .185 : .177;
+    const gap = bottom ? .11 : .177;
     c.textAlign = 'center';
     c.textBaseline = 'middle';
-    c.font = '900 26px Arial,sans-serif';
+    c.font = bottom ? '700 16px Arial,sans-serif' : '900 26px Arial,sans-serif';
     for (let i = 0; i < label.length; i++) {
       c.save();
       c.rotate((i - (label.length - 1) / 2) * gap * (bottom ? -1 : 1));
       c.translate(0, bottom ? 116 : -116);
-      c.fillStyle = '#210d0877';
-      c.fillText(label[i], 0, 1.8);
       c.fillStyle = ink;
       c.fillText(label[i], 0, 0);
       c.restore();
@@ -330,13 +360,16 @@
     ring(c,141,null,'#ffffff35',2);
     ring(c,87,null,'#0004',5);
     ring(c,83,null,'#ffffff38',2);
-    stamp(c,'LIFTECHO',false,ink);
-    stamp(c,kg+' KG',true,ink);
-    for (const sign of [-1,1]) {
-      c.save(); c.translate(sign*116,0); c.rotate(.29);
-      c.fillStyle=ink;
-      for (const x of [-10,0,10]) c.fillRect(x-3,-13,6,26);
-      c.restore();
+    zestStamp(c, 0, -114, 46, kg === 5 || kg === 15);
+    stamp(c, 'C O M P E T I T I O N', true, ink);
+    c.textAlign = 'center';
+    c.textBaseline = 'middle';
+    c.fillStyle = ink;
+    for (const sign of [-1, 1]) {
+      c.font = '900 32px Helvetica Neue,Arial,sans-serif';
+      c.fillText(String(kg), sign * 116, -6);
+      c.font = '800 14px Arial,sans-serif';
+      c.fillText('KG', sign * 116, 16);
     }
     const metal = c.createConicGradient?.(.2,0,0);
     ring(c,73,'#131419','#05060a80',3);
@@ -528,40 +561,46 @@ function enableSetFeedback() {
     held: {
       v: [0.71, 0.69, 0.67, 0.65, 0.63, 0.61],
       r: [49, 49, 48, 48, 47, 46],
+      warnV: [],
+      warnR: [],
       tone: 'ok',
       zh: {
         title: '速度与幅度均保持',
-        detail: '末两下速度未低于前四下均值 80%，幅度未低于 85%，可按计划继续。'
+        detail: '整组速度与幅度都保持在稳定区间，可按计划继续。'
       },
       en: {
         title: 'Speed and range held',
-        detail: 'Last two reps stayed above 80% of baseline speed and 85% of baseline range. Continue as planned.'
+        detail: 'Both speed and range stayed steady across the set. Continue as planned.'
       }
     },
     slow: {
       v: [0.71, 0.69, 0.66, 0.62, 0.53, 0.50],
       r: [49, 49, 48, 48, 47, 46],
+      warnV: [4, 5],
+      warnR: [],
       tone: 'slow',
       zh: {
-        title: '末两下速度放慢',
-        detail: '第 5、6 次均速低于前四下均值 80% 且掉速超过 20%，幅度保持稳定。保持出力并按计划休息。'
+        title: '末段速度明显放慢',
+        detail: '后段动作幅度保持稳定，但速度出现明显下降。保持出力并按计划休息。'
       },
       en: {
-        title: 'Velocity dropped on the last two reps',
-        detail: 'Reps 5–6 fell below 80% of baseline speed (>20% loss) while range held steady. Keep intent high and take full rest.'
+        title: 'Velocity slowed near the end',
+        detail: 'Range stayed steady while speed dropped noticeably on the final reps. Keep intent high and take full rest.'
       }
     },
     short: {
       v: [0.71, 0.70, 0.69, 0.68, 0.67, 0.66],
       r: [49, 49, 48, 48, 40, 38],
+      warnV: [],
+      warnR: [4, 5],
       tone: 'short',
       zh: {
-        title: '末两下动作幅度缩短',
-        detail: '速度看似保持，但第 5、6 次幅度低于前四下均值 85%。先核对起点和终点，不因速度好就加重。'
+        title: '末段动作幅度缩短',
+        detail: '速度看似维持，但后段动作幅度明显变短。先核对动作起止点，不因速度好就加重。'
       },
       en: {
-        title: 'Range shortened on the last two reps',
-        detail: 'Speed stayed high, but reps 5–6 fell below 85% of baseline range. Check depth before adding load.'
+        title: 'Range shortened near the end',
+        detail: 'Speed stayed high, but range shortened noticeably on the final reps. Check depth before adding load.'
       }
     }
   };
@@ -571,13 +610,11 @@ function enableSetFeedback() {
 
   function renderReadout() {
     const data = scenarios[sceneKey];
-    const maxV = Math.max(...data.v);
-    const refR = (data.r[0] + data.r[1] + data.r[2] + data.r[3]) / 4;
+    const firstV = data.v[0];
     const speed = data.v[activeRep];
     const rom = data.r[activeRep];
-    const romWarn = rom < refR * 0.85;
-    const delta = (maxV - speed).toFixed(2);
-    const loss = ((1 - speed / maxV) * 100).toFixed(1);
+    const romWarn = data.warnR.includes(activeRep);
+    const delta = Math.abs(firstV - speed).toFixed(2);
     const rDiff = rom - data.r[0];
 
     vButtons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === activeRep)));
@@ -592,16 +629,16 @@ function enableSetFeedback() {
     }
 
     const change = result.querySelector('.change');
-    if (activeRep === 0 && speed === maxV) {
+    if (activeRep === 0) {
       change.textContent = english
-        ? `Fastest baseline · ${rom} cm range`
-        : `最快基准 · 幅度 ${rom} 厘米`;
+        ? `Rep 1 baseline · ${rom} cm range`
+        : `首下基准 · 幅度 ${rom} 厘米`;
     } else if (english) {
       const rText = rDiff === 0 ? 'same range' : `${rDiff > 0 ? '+' : '−'}${Math.abs(rDiff)} cm vs rep 1`;
-      change.textContent = `${loss}% velocity loss (${delta} m/s slower) · ${rText}`;
+      change.textContent = `${delta} m/s slower than rep 1 · ${rText}`;
     } else {
       const rText = rDiff === 0 ? '幅度与首下持平' : `幅度较首下 ${rDiff > 0 ? '+' : '−'}${Math.abs(rDiff)} cm`;
-      change.textContent = `掉速 ${loss}%（比最快慢 ${delta} 米/秒）· ${rText}`;
+      change.textContent = `比首下慢 ${delta} 米/秒 · ${rText}`;
     }
   }
 
@@ -609,15 +646,12 @@ function enableSetFeedback() {
     if (!scenarios[key]) return;
     sceneKey = key;
     const data = scenarios[key];
-    const maxV = Math.max(...data.v);
-    const refR = (data.r[0] + data.r[1] + data.r[2] + data.r[3]) / 4;
 
     vButtons.forEach((button, i) => {
       const v = data.v[i];
-      const lossPct = (1 - v / maxV) * 100;
       button.style.setProperty('--h', `${((v / 0.80) * 100).toFixed(2)}%`);
       button.querySelector('span').textContent = v.toFixed(2);
-      button.dataset.warn = String(lossPct >= 20);
+      button.dataset.warn = String(data.warnV.includes(i));
       button.setAttribute('aria-label', english
         ? `Rep ${i + 1} speed, ${v.toFixed(2)} m/s`
         : `第 ${i + 1} 次速度，${v.toFixed(2)} 米每秒`);
@@ -627,7 +661,7 @@ function enableSetFeedback() {
       const r = data.r[i];
       button.style.setProperty('--h', `${((r / 64) * 100).toFixed(2)}%`);
       button.querySelector('span').textContent = String(r);
-      button.dataset.warn = String(r < refR * 0.85);
+      button.dataset.warn = String(data.warnR.includes(i));
       button.setAttribute('aria-label', english
         ? `Rep ${i + 1} range, ${r} cm`
         : `第 ${i + 1} 次幅度，${r} 厘米`);

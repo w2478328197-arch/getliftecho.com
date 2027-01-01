@@ -77,6 +77,7 @@ small{display:block;margin-top:20px;font-size:14px;line-height:1.7;color:#a1a3aa
 
 /* Pure-CSS Apple Watch Ultra 3 */
 .demo{position:relative;display:grid;justify-items:center;align-content:center}
+.demo-pill{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:99px;border:1px solid #30323a;background:#1c1d22;color:#c8cad0;font-size:12.5px;margin-bottom:10px;line-height:1.4}
 .scene{position:relative;display:grid;place-items:center;isolation:isolate;height:180em;width:100%;font-size:clamp(2px,.2vw,3.1px)}
 .dial,.dial:before,.dial:after,.watch>*{position:absolute}
 .dial{width:170em;aspect-ratio:1;border-radius:50%;border:1px solid #fff1;z-index:-1}
@@ -251,15 +252,16 @@ li p{margin-top:12px;font-size:16px}
 .version-note strong{color:var(--orange);font-weight:650;margin-right:10px}
 
 /* Fullscreen gallery viewer */
-.viewer{padding:0;border:0;border-radius:22px;background:#17181b;max-width:96vw;color:#fff;max-height:97dvh}
+.viewer{padding:12px 14px 10px;border:1px solid #30323a;border-radius:22px;background:#17181b;max-width:96vw;color:#fff;max-height:97dvh}
 .viewer::backdrop{background:#050506e8}
-.viewer>div{position:relative}
-.viewer img{height:min(80dvh,190vw);display:block;max-width:94vw;object-fit:contain}
-.viewer .row{padding:4px 10px;font-size:15px}
-.viewer button{width:44px;height:44px;font-size:27px;border-radius:50%}
-.viewer .close{position:absolute;right:8px;top:6px;color:#fff;background:#191a1ddd;line-height:1;border:1px solid #ffffff33}
-.viewer.single .next,.viewer.single .previous{display:none}
-.viewer.single .row{justify-content:center;min-height:48px;text-align:center}
+.viewer>div{display:flex;flex-direction:column;align-items:center;gap:8px}
+.viewer-head{width:100%;display:flex;align-items:center;justify-content:space-between;gap:14px;padding-inline:4px}
+.viewer-head strong{font-size:15px;font-weight:650;color:#f5f5f3}
+.viewer img{height:min(76dvh,180vw);display:block;max-width:90vw;object-fit:contain;border-radius:12px}
+.viewer-nav{width:100%;display:flex;align-items:center;justify-content:center;gap:28px;padding-top:2px}
+.viewer button{width:44px;height:44px;font-size:27px;border-radius:50%;display:grid;place-items:center}
+.viewer .close{color:#fff;background:#24262e;line-height:1;border:1px solid #3b3e48;flex:none}
+.viewer.single .viewer-nav{display:none}
 html:has(.viewer[open]),html:has(#author dialog[open]){overflow:hidden}
 
 footer .row{padding-block:30px}
@@ -366,7 +368,7 @@ footer .brand svg{width:29px}
   .watch-detail{display:grid;grid-template-columns:100%;gap:22px}
   .breakdown{display:contents}
   .breakdown h2,.breakdown p,.breakdown .tag{text-align:center;margin:0;justify-content:center}
-  .demo{grid-row:4;width:100%}
+  .demo{width:100%;margin-top:8px}
   .scene{font-size:clamp(1.6px,.45vw,2.1px)}
   .chart,.breakdown small{margin:0}
   .chart{padding:19px 14px}

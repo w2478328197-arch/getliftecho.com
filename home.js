@@ -14,7 +14,7 @@ if ('IntersectionObserver' in window) {
         reveal(entry.target);
       }
     }
-  }, { rootMargin: '200px' });
+  }, { rootMargin: '550px' });
   deferred.forEach(img => observer.observe(img));
 } else {
   deferred.forEach(reveal);
@@ -141,11 +141,11 @@ function enableSetFeedback() {
     const change = result.querySelector('.change');
     if (activeRep === 0) {
       change.textContent = english
-        ? `Rep 1 baseline · ${rom} cm range`
+        ? `Rep\u00A01 baseline · ${rom} cm range`
         : `首下基准 · 幅度 ${rom} 厘米`;
     } else if (english) {
-      const rText = rDiff === 0 ? 'same range' : `${rDiff > 0 ? '+' : '−'}${Math.abs(rDiff)} cm vs rep 1`;
-      change.textContent = `${delta} m/s slower than rep 1 · ${rText}`;
+      const rText = rDiff === 0 ? 'same range' : `${rDiff > 0 ? '+' : '−'}${Math.abs(rDiff)} cm vs rep\u00A01`;
+      change.textContent = `${delta} m/s slower than rep\u00A01 · ${rText}`;
     } else {
       const rText = rDiff === 0 ? '幅度与首下持平' : `幅度较首下 ${rDiff > 0 ? '+' : '−'}${Math.abs(rDiff)} cm`;
       change.textContent = `比首下慢 ${delta} 米/秒 · ${rText}`;
@@ -406,7 +406,7 @@ function enableAnatomy() {
         preloader.disconnect();
         ensureLoaded();
       }
-    }, { rootMargin: '200px' });
+    }, { rootMargin: '550px' });
     preloader.observe(video);
   }
 }
@@ -512,7 +512,8 @@ if (gallery && viewer && typeof viewer.showModal === 'function') {
     large.src = item.src;
     large.alt = item.alt;
     const caption = item.closest('figure')?.querySelector('figcaption')?.textContent;
-    viewer.querySelector('strong').textContent = caption || large.alt;
+    const heading = viewer.querySelector('.viewer-head strong');
+    if (heading) heading.textContent = caption || large.alt;
   }
 
   const show = (images, index) => {

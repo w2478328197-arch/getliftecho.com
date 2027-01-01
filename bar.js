@@ -52,14 +52,15 @@
     c.restore();
   }
   function stamp(c, label, bottom, ink) {
-    const gap = bottom ? .11 : .177;
+    const gap = bottom ? .14 : .177;
+    const radius = bottom ? 118 : 116;
     c.textAlign = 'center';
     c.textBaseline = 'middle';
-    c.font = bottom ? '700 16px Arial,sans-serif' : '900 26px Arial,sans-serif';
+    c.font = bottom ? '700 15px Arial,sans-serif' : '900 26px Arial,sans-serif';
     for (let i = 0; i < label.length; i++) {
       c.save();
       c.rotate((i - (label.length - 1) / 2) * gap * (bottom ? -1 : 1));
-      c.translate(0, bottom ? 116 : -116);
+      c.translate(0, bottom ? radius : -radius);
       c.fillStyle = ink;
       c.fillText(label[i], 0, 0);
       c.restore();
@@ -103,16 +104,16 @@
     ring(c,141,null,'#ffffff35',2);
     ring(c,87,null,'#0004',5);
     ring(c,83,null,'#ffffff38',2);
-    zestStamp(c, 0, -114, 46, kg === 5 || kg === 15);
-    stamp(c, 'C O M P E T I T I O N', true, ink);
+    zestStamp(c, 0, -110, kg === 5 ? 42 : 46, kg === 5 || kg === 15);
+    stamp(c, 'COMPETITION', true, ink);
     c.textAlign = 'center';
     c.textBaseline = 'middle';
     c.fillStyle = ink;
     for (const sign of [-1, 1]) {
-      c.font = '900 32px Helvetica Neue,Arial,sans-serif';
-      c.fillText(String(kg), sign * 116, -6);
-      c.font = '800 14px Arial,sans-serif';
-      c.fillText('KG', sign * 116, 16);
+      c.font = kg === 5 ? '900 28px Helvetica Neue,Arial,sans-serif' : '900 31px Helvetica Neue,Arial,sans-serif';
+      c.fillText(String(kg), sign * 119, -6);
+      c.font = '800 13px Arial,sans-serif';
+      c.fillText('KG', sign * 119, 15);
     }
     const metal = c.createConicGradient?.(.2,0,0);
     ring(c,73,'#131419','#05060a80',3);
